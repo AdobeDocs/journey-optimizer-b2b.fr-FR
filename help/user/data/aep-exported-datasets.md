@@ -80,7 +80,7 @@ Les sections suivantes fournissent les noms complets des jeux de données et les
 
 +++Diagramme de relation d&#39;entité
 
-Diagramme de relation d’entité ![ pour les jeux de données exportés vers [!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)
+Diagramme de relation d’entité ![&#x200B; pour les jeux de données exportés vers [!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)
 
 +++
 
