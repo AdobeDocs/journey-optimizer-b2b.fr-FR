@@ -23,9 +23,9 @@ topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
 autotag-review: '2026-09-29T00:00:00.000Z'
-source-git-commit: 801025ee02617d56fc8ab933b59385bca38f5097
+source-git-commit: ddeb4c1a777efa3449470a32784065a14eb6e7d1
 workflow-type: tm+mt
-source-wordcount: '4845'
+source-wordcount: '4862'
 ht-degree: 7%
 ---
 
@@ -47,21 +47,21 @@ Pour connaître la configuration des espaces de noms et des schémas qui prend e
 
 ## Lecture de ce guide
 
-- **Nom du champ :** le nom exact que vous voyez dans [!DNL Experience Platform]. Des points séparent les niveaux dans un champ, par exemple `consents.marketing.email.val`.
+- **Nom du champ :** nom exact que vous voyez dans [!DNL Experience Platform]. Les points séparent les niveaux dans un champ, par exemple `consents.marketing.email.val`.
 - **ID d’enregistrement :** identifie l’enregistrement dans ce jeu de données.
-- **Relation :** nomme le jeu de données et le champ auxquels l’identifiant correspond. Par exemple, `Matches AJOB2B-1_5_4-buying_group (_id)` signifie que le champ fait référence à la `_id` d’un groupe d’achats. Faire correspondre l&#39;identifiant complet; ne pas le raccourcir ou essayer de le recréer.
+- **Relation :** nomme le jeu de données et le champ auxquels l’identifiant correspond. Par exemple, `Matches AJOB2B-1_5_4-buying_group (_id)` signifie que le champ fait référence à `_id` d’un groupe d’achats. Faire correspondre l&#39;identifiant complet; ne pas le raccourcir ou essayer de le recréer.
 - **Format Adobe standard :** utilise les définitions de champ partagé Adobe.
-- **Format d’enregistrement associé :** organise les informations sous forme d’enregistrements que vous pouvez connecter à l’aide d’identifiants correspondants.
+- **Format d&#39;enregistrement associé :** organise les informations sous forme d&#39;enregistrements que vous pouvez connecter à l&#39;aide d&#39;identifiants correspondants.
 
 Par exemple, `buying_group_member.buyingGroupID` correspond à `buying_group._id`, et son `personID` correspond à `person_relational._id` ou au `personKey.sourceKey` du jeu de données Personne. Ces liens vous aident à comprendre qui appartient à un groupe d&#39;achat. [!DNL Experience Platform] ne crée pas automatiquement de rapports ou d’audiences à partir des seuls liens.
 
 Certains identifiants font référence à des informations qui ne contiennent pas de jeu de données distinct dans ce guide, telles qu’un programme marketing. La colonne Relation le remarque au lieu de nommer un jeu de données qui n’existe pas ici.
 
-`isDeleted` est `true` lorsque l&#39;enregistrement est marqué comme supprimé et `false` lorsqu&#39;il ne l&#39;est pas. Ne le traitez pas comme un membre actif général ou un indicateur de consentement. `lastUpdatedDate` décrit la dernière mise à jour des données de l’enregistrement ; pour les événements, utilisez `timestamp` pour comprendre quand l’activité s’est produite. Un champ vide signifie que les informations ne sont pas disponibles ou ne s&#39;appliquent pas à cet enregistrement.
+`isDeleted` est `true` lorsque l&#39;enregistrement est marqué comme supprimé et `false` dans le cas contraire. Ne le traitez pas comme un membre actif général ou un indicateur de consentement. `lastUpdatedDate` décrit la dernière mise à jour des données de l’enregistrement ; pour les événements, utilisez `timestamp` pour comprendre quand l’activité s’est produite. Un champ vide signifie que les informations ne sont pas disponibles ou ne s&#39;appliquent pas à cet enregistrement.
 
 Les jeux de données d’enregistrements associés utilisent la version `1_5_4`. Lorsqu’un champ n’est pas actuellement renseigné ou nécessite une gestion spéciale, la section pertinente explique la limitation de la visibilité des clients.
 
-Une audience est un groupe de personnes qui répondent à des critères sélectionnés. La disponibilité de la création d’audiences dépend de votre configuration [!DNL Experience Platform] pour la combinaison d’informations dans des profils de personnes. La présence d’un jeu de données dans [!DNL Experience Platform] ne signifie pas en soi qu’il est disponible pour la segmentation.
+Une audience est un groupe de personnes qui répondent à des critères sélectionnés. La disponibilité de la création d’audiences dépend de votre configuration [!DNL Experience Platform] pour la combinaison des informations dans les profils de personnes. La présence d’un jeu de données dans [!DNL Experience Platform] ne signifie pas en soi qu’il est disponible pour la segmentation.
 
 ## Choisir un jeu de données
 
@@ -80,7 +80,7 @@ Les sections suivantes fournissent les noms complets des jeux de données et les
 
 +++Diagramme de relation d&#39;entité
 
-![Diagramme de relation d’entité pour les jeux de données exportés vers [!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)
+Diagramme de relation d’entité ![&#x200B; pour les jeux de données exportés vers [!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)
 
 +++
 
@@ -88,17 +88,17 @@ Les sections suivantes fournissent les noms complets des jeux de données et les
 
 Chaque enregistrement décrit une personne, ses identifiants et ses préférences de marketing par e-mail. Utilisez-le pour la création de rapports au niveau de la personne et, lorsque Profile est configuré, pour créer des audiences.
 
-**Format:** Format Adobe standard
+**Format :** Format Adobe standard
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `personID` | ID d’enregistrement | Identifiant de la personne. Utilisez la valeur complète pour faire correspondre les enregistrements associés. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
-| `identityMap` |  | D’autres identifiants qui [!DNL Experience Platform] aident à reconnaître la même personne sur l’ensemble de vos données connectées. |
-| `consents.marketing.email.val` |  | Préférence de marketing par e-mail : `n` indique un processus d’opt-out ; `y` indique qu’aucun processus d’opt-out n’est enregistré dans ce champ. Ce champ seul n’établit pas l’autorisation d’envoyer des e-mails marketing. |
+| `identityMap` |  | Autres identifiants qui aident [!DNL Experience Platform] à reconnaître la même personne sur vos données connectées. |
+| `consents.marketing.email.val` |  | Préférence de marketing par e-mail : `n` indique une désinscription ; `y` indique qu’aucune désinscription n’a été enregistrée dans ce champ. Ce champ seul n’établit pas l’autorisation d’envoyer des e-mails marketing. |
 | `consents.marketing.email.time` |  | Date et heure de la dernière mise à jour de la préférence e-mail. |
 | `consents.marketing.email.reason` |  | Motif de désinscription, le cas échéant (défini uniquement en cas de désabonnement). |
 | `isDeleted` |  | Indique si cet enregistrement de personne est marqué comme supprimé. |
@@ -107,19 +107,19 @@ Chaque enregistrement décrit une personne, ses identifiants et ses préférence
 >
 >Votre organisation peut avoir d’autres champs de personne en plus de ceux répertoriés ici.
 
-Lorsque votre organisation utilise ses propres jeux de données de compte ou de personne configurés, ces enregistrements peuvent également inclure des `isDeleted`. Voir [Jeux de données détenus par le client](#customer-owned-datasets).
+Lorsque votre organisation utilise ses propres jeux de données de compte ou de personne configurés, ces enregistrements peuvent également inclure `isDeleted`. Voir [Jeux de données appartenant au client](#customer-owned-datasets).
 
 ## `AJOB2B-1_5_4-account_member`
 
 Chaque enregistrement lie un compte à une personne. Utilisez ce jeu de données pour signaler les personnes associées à chaque compte ; il décrit la relation plutôt que l’un ou l’autre profil.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement de la relation. |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
-| `personID` | Correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de la personne. |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
+| `personID` | Correspond À `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de la personne. |
 | `isDeleted` |  | Indique si cet enregistrement est marqué comme supprimé. |
 | `lastUpdatedDate` |  | Heure de la dernière modification. |
 
@@ -127,7 +127,7 @@ Chaque enregistrement lie un compte à une personne. Utilisez ce jeu de données
 
 Chaque enregistrement décrit un groupe d&#39;achats associé à un compte, y compris son nom, son statut, le centre d&#39;intérêt de la solution, ainsi que ses scores d&#39;engagement et d&#39;exhaustivité. L&#39;étape du groupe d&#39;achat n&#39;est pas renseignée actuellement.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -135,7 +135,7 @@ Chaque enregistrement décrit un groupe d&#39;achats associé à un compte, y co
 | `buyingGroupName` |  | Nom du groupe d&#39;achat. |
 | `engagementScore` |  | Score d’engagement. |
 | `completenessScore` |  | Score d&#39;exhaustivité. |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte associé. |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte associé. |
 | `solutionInterest` |  | Libellé d’intérêt de la solution. |
 | `buyingGroupStatus` |  | Statut. |
 | `buyingGroupStage` |  | Nom de l&#39;étape du groupe d&#39;achat. |
@@ -150,15 +150,15 @@ Chaque enregistrement décrit un groupe d&#39;achats associé à un compte, y co
 
 Chaque enregistrement associe une personne à un groupe d&#39;achats et enregistre le rôle de cette personne. Utilisez-le pour signaler la composition du groupe d&#39;achat et la couverture des rôles.
 
-`isDeleted` n&#39;indique pas toujours si une personne a été retirée d&#39;un groupe d&#39;achats. N’utilisez pas ce champ seul pour déterminer l’appartenance actuelle. Le nom du rôle peut être vide lorsqu’aucune information n’est disponible.
+`isDeleted` n&#39;indique pas toujours si une personne a été supprimée d&#39;un groupe d&#39;achats. N’utilisez pas ce champ seul pour déterminer l’appartenance actuelle. Le nom du rôle peut être vide lorsqu’aucune information n’est disponible.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement de l’abonnement. |
-| `buyingGroupID` | Correspond à `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat. |
-| `personID` | Correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de la personne. |
+| `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat. |
+| `personID` | Correspond À `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de la personne. |
 | `buyingGroupMemberRole` |  | Nom du rôle, le cas échéant. |
 | `isDeleted` |  | Indique si cet enregistrement est marqué comme supprimé. |
 | `lastUpdatedDate` |  | Heure de la dernière modification. |
@@ -167,7 +167,7 @@ Chaque enregistrement associe une personne à un groupe d&#39;achats et enregist
 
 Chaque enregistrement décrit un parcours de compte, avec son nom, son statut, ses dates de début et de fin. Utilisez-le pour indiquer le cycle de vie et le statut du parcours pour les comptes.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -183,13 +183,13 @@ Chaque enregistrement décrit un parcours de compte, avec son nom, son statut, s
 
 Chaque enregistrement connecte un compte à un parcours de compte. Utilisez-le pour identifier et signaler les comptes qui participent à chaque parcours.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement de l’abonnement. |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours de compte. |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours de compte. |
 | `isDeleted` |  | Indique si cet enregistrement est marqué comme supprimé. |
 | `lastUpdatedDate` |  | Heure de la dernière modification. |
 
@@ -197,7 +197,7 @@ Chaque enregistrement connecte un compte à un parcours de compte. Utilisez-le p
 
 Chaque enregistrement décrit un parcours de personne, avec son nom, son statut, ses dates de début et de fin. Utilisez-le pour générer des rapports sur le cycle de vie et l’état des parcours pour les parcours axés sur les personnes.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -213,15 +213,15 @@ Chaque enregistrement décrit un parcours de personne, avec son nom, son statut,
 
 Chaque enregistrement décrit l’appartenance d’une personne à un parcours, y compris le nœud de parcours actuel, les dates d’appartenance et d’entrée, ainsi que le nombre d’entrées. Utilisez-le pour signaler l’inscription, la rentrée et la progression du parcours.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement de l’abonnement. |
 | `marketingProgramID` |  | Identifiant du programme marketing auquel appartient le parcours. |
-| `personID` | Correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de la personne. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours où se trouve actuellement la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de la personne. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours où se trouve actuellement la personne. |
 | `membershipDate` |  | Lorsque la personne est devenue membre du programme marketing. |
 | `lastEntryDate` |  | Date à laquelle la personne a rejoint le parcours pour la dernière fois. |
 | `reentryOpensAt` |  | Lorsque la personne peut entrer à nouveau dans le parcours. |
@@ -233,14 +233,14 @@ Chaque enregistrement décrit l’appartenance d’une personne à un parcours, 
 
 ## `AJOB2B-1_5_4-account_journey_node`
 
-Chaque enregistrement décrit une étape d’un parcours, y compris le type d’étape et le parcours auquel il appartient. Un nœud de parcours est une étape telle qu’un démarrage, une attente ou une décision. Les mêmes étapes peuvent apparaître dans `person_journey_node` ; faites correspondre les `accountJourneyID` à un parcours de compte avant de traiter une étape comme étant spécifique au compte.
+Chaque enregistrement décrit une étape d’un parcours, y compris le type d’étape et le parcours auquel il appartient. Un nœud de parcours est une étape telle qu’un démarrage, une attente ou une décision. Les mêmes étapes peuvent apparaître dans `person_journey_node` ; faites correspondre `accountJourneyID` à un parcours de compte avant de traiter une étape comme spécifique au compte.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement du nœud (utilisez la valeur complète). |
-| `accountJourneyID` | Correspond à `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours parent. |
+| `accountJourneyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours parent. |
 | `uuid` |  | Identifiant supplémentaire de l’étape de parcours. |
 | `journeyNodeTypeID` |  | Numéro identifiant le type d’étape de parcours. |
 | `nodeType` |  | Libellé identifiant le type d’étape de parcours. |
@@ -252,12 +252,12 @@ Chaque enregistrement décrit une étape d’un parcours, y compris le type d’
 
 Chaque enregistrement décrit une étape d’un parcours, y compris le type d’étape et le parcours auquel il appartient. Les mêmes étapes peuvent apparaître dans `account_journey_node` ; faites correspondre `personJourneyID` à un parcours de personne avant de traiter une étape comme spécifique à une personne.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement du nœud (utilisez la valeur complète). |
-| `personJourneyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours parent. |
+| `personJourneyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours parent. |
 | `uuid` |  | Identifiant supplémentaire de l’étape de parcours. |
 | `journeyNodeTypeID` |  | Numéro identifiant le type d’étape de parcours. |
 | `nodeType` |  | Libellé identifiant le type d’étape de parcours. |
@@ -269,11 +269,11 @@ Chaque enregistrement décrit une étape d’un parcours, y compris le type d’
 
 Chaque enregistrement capture un événement de parcours de compte : un compte ajouté ou supprimé d’un parcours, ou déplacé entre les nœuds de parcours. Utilisez `eventType` et `timestamp` pour créer un journal d’activité de compte ; `buyingGroupID` est disponible lorsque l’événement est attribué à un groupe d’achat.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
-`eventType` fournit des informations sur ce qui s’est passé. Les tableaux suivants décrivent les champs de chaque type d’activité.
+`eventType` fournit des informations sur ce qui s&#39;est passé. Les tableaux suivants décrivent les champs de chaque type d’activité.
 
-`lastUpdatedDate` n’est actuellement pas renseigné pour ces événements. Utilisez `timestamp` pour la date de l’activité.
+`lastUpdatedDate` n&#39;est actuellement pas renseigné pour ces événements. Utiliser `timestamp` pour la date d&#39;activité.
 
 ### Compte ajouté à un parcours (`account.addAccountToJourney`)
 
@@ -282,23 +282,23 @@ Chaque enregistrement capture un événement de parcours de compte : un compte a
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `account.addAccountToJourney`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
-| `buyingGroupID` | Correspond à `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat, lorsque l&#39;ajout de parcours est attribué au groupe d&#39;achat. |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
+| `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat, lorsque l&#39;ajout de parcours est attribué au groupe d&#39;achat. |
 | `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. Actuellement vide. Utilisez l’horodatage pour la date de l’activité. |
 
-### Compte supprimé d’un parcours (`account.removeAccountFromJourney`)
+### Compte supprimé d&#39;un parcours (`account.removeAccountFromJourney`)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `account.removeAccountFromJourney`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
-| `buyingGroupID` | Correspond à `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat, lorsque la suppression du parcours est attribuée au groupe d&#39;achat. |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
+| `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat, lorsque la suppression du parcours est attribuée au groupe d&#39;achat. |
 | `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. Actuellement vide. Utilisez l’horodatage pour la date de l’activité. |
 
 ### Compte déplacé entre les étapes de parcours (`account.changeAccountJourneyNode`)
@@ -308,18 +308,18 @@ Chaque enregistrement capture un événement de parcours de compte : un compte a
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `account.changeAccountJourneyNode`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
-| `previousJourneyNodeID` | Fait référence à `AJOB2B-1_5_4-account_journey_node` (`_id`) ; les valeurs peuvent ne pas correspondre. | Identifiant de l’étape de parcours précédente. Cette valeur peut ne pas correspondre à l’enregistrement d’étape correspondant. Ne vous fiez pas uniquement à elle pour connecter les enregistrements. |
-| `buyingGroupID` | Correspond à `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d’achat, lorsque le changement de nœud est attribué au groupe d’achat. |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
+| `previousJourneyNodeID` | Fait référence à `AJOB2B-1_5_4-account_journey_node` (`_id`) ; les valeurs peuvent ne pas correspondre | Identifiant de l’étape de parcours précédente. Cette valeur peut ne pas correspondre à l’enregistrement d’étape correspondant. Ne vous fiez pas uniquement à elle pour connecter les enregistrements. |
+| `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d’achat, lorsque le changement de nœud est attribué au groupe d’achat. |
 | `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. Actuellement vide. Utilisez l’horodatage pour la date de l’activité. |
 
 ## `AJOB2B-1_5_4-buying_group_event`
 
 Chaque enregistrement capture une modification du statut d&#39;un groupe d&#39;achats, y compris le nouveau statut et le moment où il a été modifié. Le champ nouvelle étape n’est actuellement pas renseigné.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 ### Statut du groupe d&#39;achat modifié (`buyingGroup.changeStatus`)
 
@@ -328,22 +328,22 @@ Chaque enregistrement capture une modification du statut d&#39;un groupe d&#39;a
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `buyingGroup.changeStatus`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `buyingGroupID` | Correspond à `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat. |
+| `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat. |
 | `newStatus` |  | Nouvelle valeur de statut. |
 | `newStage` |  | Nouvelle étape du groupe d&#39;achat. Actuellement vide. |
 | `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. |
 
 >[!NOTE]
 >
->**Note de disponibilité :** utilisez `newStatus` pour signaler les changements de statut. N’utilisez pas `newStage` pour signaler les modifications de l’étape, car elle est actuellement vide.
+>**Note de disponibilité :** utilisez `newStatus` pour signaler les changements de statut. N&#39;utilisez pas `newStage` pour signaler les modifications d&#39;étape, car il est actuellement vide.
 
 ## `AJOB2B-1_5-person_event`
 
 Chaque enregistrement décrit un événement web, e-mail au niveau de la personne ou tout autre événement d’activité pris en charge. Utilisez `eventType` et `timestamp` pour analyser le comportement au fil du temps, les détails spécifiques à l’événement étant renseignés uniquement pour le type d’événement correspondant.
 
-**Format:** Format Adobe standard
+**Format :** Format Adobe standard
 
-`eventType` vous dit ce qui s&#39;est passé. Les tableaux suivants décrivent les champs de chaque type d’activité. Les détails qui ne s’appliquent pas à un événement sont vides.
+`eventType` vous indique ce qui s&#39;est passé. Les tableaux suivants décrivent les champs de chaque type d’activité. Les détails qui ne s’appliquent pas à un événement sont vides.
 
 ### E-mail envoyé (`directMarketing.emailSent`)
 
@@ -352,18 +352,18 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailSent`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.emailSent.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.emailSent.mailingKey.sourceType` |  | Nom du produit connecté. |
 | `directMarketing.emailSent.mailingKey.sourceInstanceID` |  | Identifiant de l’instance. |
 | `directMarketing.emailSent.mailingKey.sourceKey` |  | Identifiant complet du contenu de l’e-mail. |
 | `directMarketing.emailSent.mailingName` |  | Nom du publipostage. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 
 ### E-mail diffusé (`directMarketing.emailDelivered`)
 
@@ -372,10 +372,10 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailDelivered`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.mailingKey.sourceType` |  | Nom du produit connecté. |
@@ -383,20 +383,26 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `directMarketing.mailingKey.sourceKey` |  | Identifiant complet du contenu de l’e-mail. |
 | `directMarketing.mailingName` |  | Nom du publipostage. |
 | `directMarketing.email` |  | Adresse électronique. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 
 ### Désabonnement des e-mails (`directMarketing.emailUnsubscribed`)
+
+Les événements de désabonnement des emails proviennent de [!DNL Adobe Marketo Engage] et sont importés dans [!DNL Journey Optimizer B2B Edition].
+
+>[!NOTE]
+>
+>Pour cet événement, `_experience.journeyOrchestration.stepEvents.journeyID` et `_experience.journeyOrchestration.stepEvents.nodeID` sont toujours vides.
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailUnsubscribed`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.mailingKey.sourceType` |  | Nom du produit connecté. |
@@ -404,8 +410,8 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `directMarketing.mailingKey.sourceKey` |  | Identifiant complet du contenu de l’e-mail. |
 | `directMarketing.mailingName` |  | Nom du publipostage. |
 | `directMarketing.email` |  | Adresse électronique. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` |  | Toujours vide pour les événements de désabonnement des e-mails. |
+| `_experience.journeyOrchestration.stepEvents.nodeID` |  | Toujours vide pour les événements de désabonnement des e-mails. |
 
 ### E-mail ouvert (`directMarketing.emailOpened`)
 
@@ -414,10 +420,10 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailOpened`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.mailingKey.sourceType` |  | Nom du produit connecté. |
@@ -425,24 +431,24 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `directMarketing.mailingKey.sourceKey` |  | Identifiant complet du contenu de l’e-mail. |
 | `directMarketing.mailingName` |  | Nom du publipostage. |
 | `directMarketing.email` |  | Adresse électronique. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 | `device.isMobileDevice` |  | Indique si un appareil mobile a été enregistré pour l’activité. |
 | `device.model` |  | Informations sur l’appareil ou le client de messagerie. |
 | `environment.browserDetails.userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
 | `environment.operatingSystem` |  | Système d’exploitation. |
 
-### Lien de l’e-mail sur lequel l’utilisateur a cliqué (`directMarketing.emailClicked`)
+### Lien d&#39;e-mail sur lequel l&#39;utilisateur a cliqué (`directMarketing.emailClicked`)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailClicked`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.mailingKey.sourceType` |  | Nom du produit connecté. |
@@ -451,8 +457,8 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `directMarketing.mailingName` |  | Nom du publipostage. |
 | `directMarketing.email` |  | Adresse électronique. |
 | `directMarketing.linkURL` |  | URL du lien cliqué. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 | `device.isMobileDevice` |  | Indique si un appareil mobile a été enregistré pour l’activité. |
 | `device.model` |  | Informations sur l’appareil ou le client de messagerie. |
 | `environment.browserDetails.userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
@@ -465,10 +471,10 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailBounced`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.mailingKey.sourceType` |  | Nom du produit connecté. |
@@ -478,8 +484,8 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `directMarketing.email` |  | Adresse électronique. |
 | `directMarketing.emailBouncedCode` |  | Catégorie/code de rebond. |
 | `directMarketing.emailBouncedDetails` |  | Texte du détail. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 
 ### E-mail soft bounce (`directMarketing.emailBouncedSoft`)
 
@@ -488,10 +494,10 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `directMarketing.emailBouncedSoft`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `directMarketing.mailingKey.sourceID` |  | ID de ressource de publipostage. |
 | `directMarketing.mailingKey.sourceType` |  | Nom du produit connecté. |
@@ -501,8 +507,8 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `directMarketing.email` |  | Adresse électronique. |
 | `directMarketing.emailBouncedCode` |  | Catégorie/code de rebond. |
 | `directMarketing.emailBouncedDetails` |  | Texte du détail. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 
 ### Page web consultée (`web.webpagedetails.pageViews`)
 
@@ -511,10 +517,10 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `web.webpagedetails.pageViews`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `web.webPageDetails.webPageKey.sourceID` |  | ID de ressource de page. |
 | `web.webPageDetails.webPageKey.sourceType` |  | Nom du produit connecté. |
@@ -527,17 +533,17 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `environment.browserDetails.userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
 | `web.webReferrer.URL` |  | URL du référent. |
 
-### Lien web sur lequel l’utilisateur a cliqué (`web.webinteraction.linkClicks`)
+### Lien web sur lequel l&#39;utilisateur a cliqué (`web.webinteraction.linkClicks`)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `web.webinteraction.linkClicks`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `web.webInteraction.webInteractionKey.sourceID` |  | Identifiant de la ressource Interaction. |
 | `web.webInteraction.webInteractionKey.sourceType` |  | Nom du produit connecté. |
@@ -557,10 +563,10 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `web.formFilledOut`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `web.fillOutForm.webFormKey.sourceID` |  | ID de ressource de formulaire. |
 | `web.fillOutForm.webFormKey.sourceType` |  | Nom du produit connecté. |
@@ -580,23 +586,23 @@ Chaque enregistrement décrit un événement web, e-mail au niveau de la personn
 | `_id` | ID d’enregistrement | Identifiant de l’activité. |
 | `eventType` |  | `leadOperation.interestingMoment`. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `personID` | Correspond à `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
+| `personID` | Correspond À `AJOB2B-1_5_1-person` (`personID`) | Identifiant de la personne. |
 | `personKey.sourceID` |  | Identifiant de la personne dans le système connecté. |
 | `personKey.sourceType` |  | Nom du produit connecté. |
-| `personKey.sourceInstanceID` |  | Identifiant de l’environnement [!DNL Experience Platform] ou du compte connecté. |
+| `personKey.sourceInstanceID` |  | Identifiant de l&#39;environnement [!DNL Experience Platform] ou du compte connecté. |
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `leadOperation.interestingMoment.date` |  | Date/heure du moment. |
 | `leadOperation.interestingMoment.description` |  | Description |
 | `leadOperation.interestingMoment.source` |  | Nom du produit ou de la campagne associé. |
 | `leadOperation.interestingMoment.type` |  | Tapez le libellé. |
-| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
-| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours (si attribué). |
+| `_experience.journeyOrchestration.stepEvents.nodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | ID de nœud de parcours (si attribué). |
 
 ## `AJOB2B-1_5_4-journey_node`
 
-Chaque enregistrement décrit une étape de parcours, le parcours auquel il appartient et le type d’étape. Les mêmes étapes peuvent apparaître dans les jeux de données d’étapes de parcours compte et personne. Faire correspondre les `journeyID` au parcours approprié ; ne pas compter une étape plus d’une fois car elle apparaît dans plusieurs jeux de données.
+Chaque enregistrement décrit une étape de parcours, le parcours auquel il appartient et le type d’étape. Les mêmes étapes peuvent apparaître dans les jeux de données d’étapes de parcours compte et personne. Faire correspondre `journeyID` au parcours approprié ; ne pas compter une étape plus d&#39;une fois car elle apparaît dans plusieurs jeux de données.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -610,7 +616,7 @@ Chaque enregistrement décrit une étape de parcours, le parcours auquel il appa
 
 Chaque enregistrement décrit un compte, y compris les détails de son organisation, son emplacement, sa taille, son chiffre d’affaires et ses champs personnalisés. Utilisez ces informations pour ajouter un contexte de compte aux rapports de groupe d&#39;achats et de parcours.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -642,7 +648,7 @@ Chaque enregistrement décrit un compte, y compris les détails de son organisat
 
 Chaque enregistrement décrit une personne, y compris ses coordonnées, les détails de sa tâche, ses identifiants et ses champs personnalisés. Utilisez-le pour ajouter des informations sur les personnes aux rapports d’abonnement, de parcours et d’activité.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -658,7 +664,7 @@ Chaque enregistrement décrit une personne, y compris ses coordonnées, les dét
 | `salutation` |  | Salutation ou honneur. |
 | `phone` |  | Numéro de téléphone Principal. |
 | `mobile` |  | Numéro de téléphone portable. |
-| `sourceType` |  | Nom du système connecté qui identifie la personne, tel que [!DNL Marketo Engage]. |
+| `sourceType` |  | Nom du système connecté qui identifie la personne, par exemple [!DNL Marketo Engage]. |
 | `sourceInstanceID` |  | Identifiant de votre organisation ou compte dans ce système connecté. |
 | `sourceID` |  | Identifiant de la personne dans ce système connecté. |
 | `identityNamespace` |  | Libellé identifiant le type d’identifiant de personne supplémentaire. |
@@ -671,30 +677,30 @@ Chaque enregistrement décrit une personne, y compris ses coordonnées, les dét
 
 Chaque enregistrement associe un profil de compte à un profil de personne. Utilisez-le pour créer des rapports sur les relations entre les jeux de données de compte et de profil de personne.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | ID d’enregistrement de la relation compte-personne (utilisez la valeur complète). |
-| `accountID` | Correspond à `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant complet du compte (références `account_relational._id`). |
-| `personID` | Correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant complet de la personne (références `person_relational._id`). |
+| `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant de compte complet (références `account_relational._id`). |
+| `personID` | Correspond À `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant complet de la personne (références `person_relational._id`). |
 | `createdDate` |  | Lors de la création de la relation compte-personne. |
 | `isDeleted` |  | Indique si cet enregistrement est marqué comme supprimé. |
 | `lastUpdatedDate` |  | Heure de la dernière modification. |
 
 ## `AJOB2B-1_5_4-person_event_relational`
 
-Chaque enregistrement décrit une activité de personne prise en charge, telle que l’affichage d’une page web, l’interaction avec un e-mail ou le déplacement dans un parcours. Utilisez `eventType` et `activityTypeID` pour comprendre ce qui s’est passé. Seuls les détails relatifs à ce type d’activité sont renseignés.
+Chaque enregistrement décrit une activité de personne prise en charge, telle que l’affichage d’une page web, l’interaction avec un e-mail ou le déplacement dans un parcours. Utilisez `eventType` et `activityTypeID` pour comprendre ce qui s&#39;est passé. Seuls les détails relatifs à ce type d’activité sont renseignés.
 
-**Format:** Format d’enregistrement associé
+**Format :** Format d’enregistrement associé
 
 La liste de champs suivante couvre tous les types d’activités pris en charge. Un enregistrement individuel contient uniquement les détails qui s’appliquent à son activité.
 
 >[!NOTE]
 >
->**Disponibilité :** certaines activités peuvent avoir un `_id` vide. Ne supposez pas que chaque activité possède un identifiant d’enregistrement utilisable. Le jeu de données ne garantit pas un historique d’activités complet.
+>**Disponibilité :** certaines activités peuvent avoir un champ `_id` vide. Ne supposez pas que chaque activité possède un identifiant d’enregistrement utilisable. Le jeu de données ne garantit pas un historique d’activités complet.
 
-Les détails du parcours (`journeyID`, `journeyNodeID`, `journeyStepID` et champs similaires) sont fournis pour les activités de parcours (`person.journeyAdd`, `person.journeyRemove`, `person.journeyStart`, `person.journeyEnd`, `person.journeyNodeTransition`, `person.journeySplitNode`) et pour `person.attributeChanged` activités associées à une étape de parcours « Mettre à jour le profil de la personne ».
+Les détails du parcours (`journeyID`, `journeyNodeID`, `journeyStepID` et les champs similaires) sont fournis pour les activités de parcours (`person.journeyAdd`, `person.journeyRemove`, `person.journeyStart`, `person.journeyEnd`, `person.journeyNodeTransition`, `person.journeySplitNode`) et pour les activités `person.attributeChanged` associées à une étape de parcours « Mettre à jour le profil de la personne ».
 
 Les champs de changement d’attribut (`attributeName`, `attributeID`, `attributeNewValue`, `attributeOldValue`, `attributeChangeReason`) sont renseignés pour `person.attributeChanged` uniquement.
 
@@ -702,27 +708,27 @@ Les champs de changement d’attribut (`attributeName`, `attributeID`, `attribut
 |------------|-------------|-------------|
 | `_id` | ID d’enregistrement | Identifiant de l’activité, le cas échéant. |
 | `timestamp` |  | Moment où l’activité s’est produite. |
-| `eventType` |  | Libellé de l’activité. Valeurs : `web.webpagedetails.pageViews`, `web.formFilledOut`, `web.webinteraction.linkClicks`, `directMarketing.emailSent`, `directMarketing.emailDelivered`, `directMarketing.emailBounced`, `directMarketing.emailBouncedSoft`, `directMarketing.emailUnsubscribed`, `directMarketing.emailOpened`, `directMarketing.emailClicked`, `leadOperation.interestingMoment`, `person.attributeChanged`, `person.journeyAdd`, `person.journeyRemove`, `person.journeyStart`, `person.journeyEnd`, `person.journeyNodeTransition`, `person.journeySplitNode`,,. |
-| `activityTypeID` |  | Code de l’activité. Utilisez-le avec des `eventType` pour distinguer les activités qui partagent le même libellé d’événement. |
-| `personID` | Correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de personne complet utilisé pour faire correspondre l’activité à un enregistrement de personne. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant complet du parcours. Vide pour les activités non associées à un parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant complet de la parcours-étape. Vide pour les activités non associées à un parcours. |
-| `previousJourneyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud de parcours précédent (renseigné pour `person.journeyNodeTransition` et `person.journeySplitNode`). |
-| `newJourneyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours de destination (`person.journeyNodeTransition` et `person.journeySplitNode`). Est généralement égal à `journeyNodeID`. |
+| `eventType` |  | Libellé de l’activité. Valeurs : `web.webpagedetails.pageViews`, `web.formFilledOut`, `web.webinteraction.linkClicks`, `directMarketing.emailSent`, `directMarketing.emailDelivered`, `directMarketing.emailBounced`, `directMarketing.emailBouncedSoft`, `directMarketing.emailUnsubscribed`, `directMarketing.emailOpened`, `directMarketing.emailClicked`, `leadOperation.interestingMoment`, `person.attributeChanged`, `person.journeyAdd`, `person.journeyRemove`, `person.journeyStart`, `person.journeyEnd`, `person.journeyNodeTransition`, `person.journeySplitNode`. |
+| `activityTypeID` |  | Code de l’activité. Utilisez-le avec `eventType` pour distinguer les activités qui partagent le même libellé d&#39;événement. |
+| `personID` | Correspond À `AJOB2B-1_5_4-person_relational` (`_id`) | Identifiant de personne complet utilisé pour faire correspondre l’activité à un enregistrement de personne. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant complet du parcours. Vide pour les activités non associées à un parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant complet de la parcours-étape. Vide pour les activités non associées à un parcours. |
+| `previousJourneyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud de parcours précédent (renseigné pour `person.journeyNodeTransition` et `person.journeySplitNode`). |
+| `newJourneyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours de destination (`person.journeyNodeTransition` et `person.journeySplitNode`). Est généralement égal à `journeyNodeID`. |
 | `journeyStepID` |  | Identifiant de l’étape de parcours associée à l’activité. |
 | `journeyChoiceNumber` |  | Numéro à choix partagé pour `person.journeySplitNode`. Enregistré en nombre entier. |
 | `journeyEntryCount` |  | Nombre de fois où cette personne a accédé au parcours (renseigné sur les événements d’ajout/de démarrage de parcours). Enregistré en nombre entier. |
 | `journeyProgramID` | Aucun jeu de données de programme marketing distinct dans ce guide | Identifiant du programme marketing associé à l’activité de parcours. |
 | `activitySource` |  | Nom du produit ou de l’action associée à l’activité. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne lorsque l’activité est attribuée à la campagne. |
-| `attributeName` |  | Nom du champ modifié (`person.attributeChanged` uniquement). |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne lorsque l&#39;activité est attribuée à la campagne. |
+| `attributeName` |  | Nom du champ qui a été modifié (`person.attributeChanged` uniquement). |
 | `attributeID` |  | Identifiant du champ qui a été modifié (`person.attributeChanged` uniquement). |
 | `attributeNewValue` |  | Nouvelle valeur de champ, enregistrée en tant que texte (`person.attributeChanged` uniquement). |
 | `attributeOldValue` |  | Valeur du champ précédent, enregistrée en tant que texte (`person.attributeChanged` uniquement). |
 | `attributeChangeReason` |  | Libellé du motif de la modification (`person.attributeChanged` uniquement). |
 | `assetID` |  | Identifiant du contenu, de la page ou du formulaire associé à l’e-mail. |
 | `assetName` |  | Nom du contenu associé. |
-| `recipientEmail` |  | Adresse email du destinataire, le cas échéant. Uniquement renseigné pour les codes d’activité **27** (soft bounce) et **48** (soft bounce d’e-mail de vente) ; vide pour les autres activités d’e-mail. Pour ces activités, recherchez l’enregistrement de personne à l’aide de `personID`. `assetName` identifie le contenu de l’e-mail, et non l’adresse du destinataire. |
+| `recipientEmail` |  | Adresse email du destinataire, le cas échéant. Renseigné uniquement pour les codes d’activité **27** (soft bounce) et **48** (soft bounce d’e-mail de vente) ; vide pour les autres activités d’e-mail. Pour ces activités, recherchez l’enregistrement de personne à l’aide de `personID`. `assetName` identifie le contenu de l&#39;e-mail, et non l&#39;adresse du destinataire. |
 | `bouncedCode` |  | Code de catégorie de rebond (emailBouncé / emailBouncéSoft uniquement). |
 | `bouncedDetails` |  | Raison détaillée du bounce (emailBouncé / emailBouncéSoft uniquement). |
 | `isMobileDevice` |  | Si un appareil mobile a été enregistré pour une ouverture d’e-mail ou un clic. |
@@ -732,7 +738,7 @@ Les champs de changement d’attribut (`attributeName`, `attributeID`, `attribut
 | `clickedLinkUrl` |  | URL du lien d’e-mail cliqué (emailClicked uniquement). |
 | `webPageUrl` |  | URL de la page web (`web.webpagedetails.pageViews` uniquement). |
 | `queryParameters` |  | Informations supplémentaires dans une adresse web pour les pages vues, les envois de formulaire ou les clics sur des liens web. |
-| `webPageID` |  | ID de la page web [!DNL Marketo Engage] (pageViews, formFilledOut, linkClicks). |
+| `webPageID` |  | [!DNL Marketo Engage] ID de page web (pageViews, formFilledOut, linkClicks). |
 | `referrerUrl` |  | URL du référent (pageViews, formFilledOut, linkClicks). |
 | `formID` |  | ID de formulaire [!DNL Marketo Engage] (`web.formFilledOut` uniquement). |
 | `linkID` |  | ID de lien [!DNL Marketo Engage] (`web.webinteraction.linkClicks` uniquement). |
@@ -745,9 +751,9 @@ Les champs de changement d’attribut (`attributeName`, `attributeID`, `attribut
 
 ### Référence du champ par type d’activité
 
-Les tableaux suivants indiquent les détails qui s’appliquent à chaque activité. Les autres détails sont vides. Certaines activités partagent le même libellé `eventType` : les codes 8 et 48 utilisent tous les deux `directMarketing.emailBounced`. Utilisez des `activityTypeID` pour les distinguer.
+Les tableaux suivants indiquent les détails qui s’appliquent à chaque activité. Les autres détails sont vides. Certaines activités partagent le même libellé `eventType` : les codes 8 et 48 utilisent tous deux `directMarketing.emailBounced`. Utilisez `activityTypeID` pour les distinguer.
 
-#### Page web consultée (`web.webpagedetails.pageViews`) (Type d’activité 1)
+#### Page web consultée (`web.webpagedetails.pageViews`) (Type d&#39;activité 1)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -756,12 +762,12 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `assetName` |  | Nom de la page. |
 | `webPageUrl` |  | URL de la page. |
 | `queryParameters` |  | Informations supplémentaires incluses dans une adresse web. |
-| `webPageID` |  | ID de la page web [!DNL Marketo Engage]. |
+| `webPageID` |  | ID de page web [!DNL Marketo Engage]. |
 | `referrerUrl` |  | URL du référent. |
 | `userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Formulaire soumis (`web.formFilledOut`) (Type d&#39;activité 2)
+#### Formulaire envoyé (`web.formFilledOut`) (Type d&#39;activité 2)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -770,12 +776,12 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `assetName` |  | Nom du formulaire. |
 | `formID` |  | ID de formulaire [!DNL Marketo Engage]. |
 | `queryParameters` |  | Informations supplémentaires incluses dans une adresse web. |
-| `webPageID` |  | ID de la page web [!DNL Marketo Engage]. |
+| `webPageID` |  | ID de page web [!DNL Marketo Engage]. |
 | `referrerUrl` |  | URL du référent. |
 | `userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Lien web sur lequel l’utilisateur a cliqué (`web.webinteraction.linkClicks`) (Type d’activité 3)
+#### Lien web sur lequel l&#39;utilisateur a cliqué (`web.webinteraction.linkClicks`) (Type d&#39;activité 3)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -784,7 +790,7 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `assetName` |  | URL de destination. |
 | `linkID` |  | ID du lien [!DNL Marketo Engage]. |
 | `queryParameters` |  | Informations supplémentaires incluses dans une adresse web. |
-| `webPageID` |  | ID de la page web [!DNL Marketo Engage]. |
+| `webPageID` |  | ID de page web [!DNL Marketo Engage]. |
 | `referrerUrl` |  | URL du référent. |
 | `userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
@@ -796,17 +802,17 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
 | `assetID` |  | ID de publipostage. |
 | `assetName` |  | Nom du publipostage. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Email diffusé (`directMarketing.emailDelivered`) (Types d’activités 7, 45)
+#### E-mail diffusé (`directMarketing.emailDelivered`) (types d’activités 7, 45)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
 | `assetID` |  | ID de publipostage. |
 | `assetName` |  | Nom du publipostage. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
 #### Désabonnement des e-mails (`directMarketing.emailUnsubscribed`) (Type d&#39;activité 9)
@@ -816,10 +822,10 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
 | `assetID` |  | ID de publipostage. |
 | `assetName` |  | Nom du publipostage. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### E-mail ouvert (`directMarketing.emailOpened`) (Types d’activités 10, 40)
+#### E-mail ouvert (`directMarketing.emailOpened`) (types d’activités 10, 40)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -830,7 +836,7 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `deviceModel` |  | Modèle d’appareil. |
 | `operatingSystem` |  | Système d’exploitation. |
 | `userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
 #### Lien d’e-mail sur lequel l’utilisateur a cliqué (`directMarketing.emailClicked`) (Types d’activités 11, 41)
@@ -845,10 +851,10 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `deviceModel` |  | Modèle d’appareil. |
 | `operatingSystem` |  | Système d’exploitation. |
 | `userAgent` |  | Informations sur le navigateur ou le client de messagerie. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Email rebond (`directMarketing.emailBounced`) : hard bounce (Type d&#39;activité 8)
+#### E-mail non remis (`directMarketing.emailBounced`) : hard bounce (type d&#39;activité 8)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -857,10 +863,10 @@ Les tableaux suivants indiquent les détails qui s’appliquent à chaque activi
 | `assetName` |  | Nom du publipostage. |
 | `bouncedCode` |  | Code catégorie de rebond. |
 | `bouncedDetails` |  | Raison détaillée du bounce. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-Cette activité partage le libellé `directMarketing.emailBounced` avec le code d&#39;activité 48, mais `recipientEmail` est vide pour le code 8. Utilisez `activityTypeID` pour distinguer les deux.
+Cette activité partage le libellé `directMarketing.emailBounced` avec le code d’activité 48, mais `recipientEmail` est vide pour le code 8. Utilisez `activityTypeID` pour distinguer les deux.
 
 #### Email bounce (`directMarketing.emailBounced`) : soft bounce d&#39;email de vente (type d&#39;activité 48)
 
@@ -872,10 +878,10 @@ Cette activité partage le libellé `directMarketing.emailBounced` avec le code 
 | `recipientEmail` |  | Adresse e-mail du destinataire. |
 | `bouncedCode` |  | Code catégorie de rebond. |
 | `bouncedDetails` |  | Raison détaillée du bounce. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Email soft bounce (`directMarketing.emailBouncedSoft`) (Type d&#39;activité 27)
+#### E-mail soft bounce (`directMarketing.emailBouncedSoft`) (Type d&#39;activité 27)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
@@ -885,7 +891,7 @@ Cette activité partage le libellé `directMarketing.emailBounced` avec le code 
 | `recipientEmail` |  | Adresse e-mail du destinataire. |
 | `bouncedCode` |  | Code catégorie de rebond. |
 | `bouncedDetails` |  | Raison détaillée du bounce. |
-| `campaignID` |  | [!DNL Marketo Engage] l’identifiant de campagne, lorsqu’il est attribué par la campagne. |
+| `campaignID` |  | [!DNL Marketo Engage] identifiant de campagne, lorsque la campagne est attribuée. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
 #### Moment intéressant enregistré (`leadOperation.interestingMoment`) (Type d&#39;activité 46)
@@ -899,9 +905,9 @@ Cette activité partage le libellé `directMarketing.emailBounced` avec le code 
 | `interestingMomentType` |  | Tapez le libellé. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-`assetID` et `assetName` ne sont pas renseignés pour ce type d’activité.
+`assetID` et `assetName` ne sont pas renseignés pour ce type d&#39;activité.
 
-#### Champ de personne modifié (`person.attributeChanged`) (Type d’activité 13)
+#### Champ de personne modifié (`person.attributeChanged`) (Type d&#39;activité 13)
 
 Inclus uniquement lorsque la modification est associée à un parcours, comme une étape « Mettre à jour le profil de la personne ». Les modifications en dehors d’un parcours ne sont pas incluses.
 
@@ -913,8 +919,8 @@ Inclus uniquement lorsque la modification est associée à un parcours, comme un
 | `attributeNewValue` |  | Nouvelle valeur de champ, enregistrée en tant que texte. |
 | `attributeOldValue` |  | Valeur du champ précédent, enregistrée en tant que texte. |
 | `attributeChangeReason` |  | Libellé du motif de la modification. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours. |
 | `journeyStepID` |  | Identifiant de l’étape de parcours. |
 | `journeyProgramID` | Aucun jeu de données de programme marketing distinct dans ce guide | ID du programme de parcours. |
 | `activitySource` |  | Produit ou action associé à l’activité. |
@@ -925,50 +931,50 @@ Inclus uniquement lorsque la modification est associée à un parcours, comme un
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours. |
 | `journeyStepID` |  | Identifiant de l’étape de parcours. |
 | `journeyEntryCount` |  | Nombre de fois où cette personne est entrée dans le parcours. |
 | `journeyProgramID` | Aucun jeu de données de programme marketing distinct dans ce guide | ID du programme de parcours. |
 | `activitySource` |  | Produit ou action associé à l’activité. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Personne supprimée d’un parcours ou à laquelle il a été mis fin (`person.journeyRemove`, `person.journeyEnd`) (Types d’activités 183, 185)
+#### Personne supprimée d&#39;un parcours ou à laquelle un paiement a été arrêté (`person.journeyRemove`, `person.journeyEnd`) (types d&#39;activités 183, 185)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours. |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud du parcours. |
 | `journeyStepID` |  | Identifiant de l’étape de parcours. |
 | `journeyProgramID` | Aucun jeu de données de programme marketing distinct dans ce guide | ID du programme de parcours. |
 | `activitySource` |  | Produit ou action associé à l’activité. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Personne a suivi une branche de parcours (`person.journeySplitNode`) (Type d’activité 186)
+#### Personne suivie une branche de parcours (`person.journeySplitNode`) (Type d&#39;activité 186)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours (nœud de partage). |
-| `previousJourneyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud dans lequel se trouvait la personne avant la division. |
-| `newJourneyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud vers lequel la personne a été déplacée (généralement `journeyNodeID`). |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours (nœud de partage). |
+| `previousJourneyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud dans lequel se trouvait la personne avant la division. |
+| `newJourneyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud vers lequel la personne a été déplacée (généralement égal à `journeyNodeID`). |
 | `journeyStepID` |  | Identifiant de l’étape de parcours. |
 | `journeyChoiceNumber` |  | Quelle branche de la division a été prise. |
 | `journeyProgramID` | Aucun jeu de données de programme marketing distinct dans ce guide | ID du programme de parcours. |
 | `activitySource` |  | Produit ou action associé à l’activité. |
 | `isDeleted`, `lastUpdatedDate` |  | Champs communs. |
 
-#### Personne déplacée entre les étapes de parcours (`person.journeyNodeTransition`) (Type d’activité 600)
+#### Personne déplacée entre les étapes de parcours (`person.journeyNodeTransition`) (Type d&#39;activité 600)
 
 | Nom du champ | Relations | Ce que ça vous dit |
 |------------|-------------|-------------|
 | `_id`, `timestamp`, `eventType`, `activityTypeID`, `personID` | ID d’enregistrement : `_id` ; `personID` correspond à `AJOB2B-1_5_4-person_relational` (`_id`) | Champs communs. |
-| `journeyID` | Correspond à `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
-| `journeyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours courant. |
-| `previousJourneyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud depuis lequel la personne a effectué la transition. |
-| `newJourneyNodeID` | Correspond à `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud vers lequel la personne a effectué la transition (est généralement égal à `journeyNodeID`). |
+| `journeyID` | Correspond À `AJOB2B-1_5_4-person_journey` (`_id`) | Identifiant du parcours. |
+| `journeyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Identifiant du nœud de parcours courant. |
+| `previousJourneyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud depuis lequel la personne a effectué la transition. |
+| `newJourneyNodeID` | Correspond À `AJOB2B-1_5_4-person_journey_node` (`_id`) | Nœud vers lequel la personne a effectué la transition (généralement égal à `journeyNodeID`). |
 | `journeyStepID` |  | Identifiant de l’étape de parcours. |
 | `journeyProgramID` | Aucun jeu de données de programme marketing distinct dans ce guide | ID du programme de parcours. |
 | `activitySource` |  | Produit ou action associé à l’activité. |
@@ -976,6 +982,6 @@ Inclus uniquement lorsque la modification est associée à un parcours, comme un
 
 ## Jeux de données détenus par le client {#customer-owned-datasets}
 
-Votre entreprise peut utiliser ses propres jeux de données [!DNL Experience Platform] pour les comptes ou les personnes. Une fois configurés, [!DNL Adobe Journey Optimizer B2B Edition] pouvez ajouter des informations à ces jeux de données au lieu de créer un autre jeu de données de compte ou de personne.
+Votre organisation peut utiliser ses propres jeux de données [!DNL Experience Platform] pour les comptes ou les personnes. Une fois configurée, [!DNL Adobe Journey Optimizer B2B Edition] peut ajouter des informations à ces jeux de données au lieu de créer un autre jeu de données de compte ou de personne.
 
-Leurs noms et champs disponibles dépendent de la configuration de votre entreprise. Utilisez l’identifiant de compte ou de personne configuré pour reconnaître les enregistrements correspondants. Disposer d’enregistrements dans ces jeux de données ne les rend pas automatiquement disponibles pour les audiences. La disponibilité dépend de votre configuration de [!DNL Experience Platform].
+Leurs noms et champs disponibles dépendent de la configuration de votre entreprise. Utilisez l’identifiant de compte ou de personne configuré pour reconnaître les enregistrements correspondants. Disposer d&#39;enregistrements dans ces jeux de données ne les rend pas automatiquement disponibles pour les audiences ; la disponibilité dépend de votre configuration [!DNL Experience Platform].
