@@ -43,7 +43,7 @@ Recherchez les parcours de compte et de personne existants, créez de nouveaux b
 
 [!DNL Coworker] respecte les [autorisations de produit](../admin/user-management.md#b2b-product-permissions) existantes de votre organisation. Vous ne pouvez effectuer que les actions que vous êtes déjà autorisé à effectuer. Les administrateurs contrôlent à quel moment vous disposez d’un accès en écriture. Pour connaître les exigences d’accès, voir [Activer l’accès à l’IA](../ai-coworker/enable-ai-access.md).
 
-[!DNL Coworker] fonctionne dans l’écosystème Adobe, pas seulement dans [!DNL Journey Optimizer B2B Edition]. Pour en savoir plus sur ses fonctionnalités étendues, consultez la [présentation du chat Adobe CX Enterprise Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/overview){target="_blank"}. Pour obtenir des instructions sur l’ouverture de l’application et le démarrage de conversations, utilisez le [guide de l’interface Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide){target="_blank"}.
+[!DNL Coworker] fonctionne dans l’écosystème Adobe, pas seulement dans [!DNL Journey Optimizer B2B Edition]. Pour en savoir plus sur ses fonctionnalités étendues, consultez la [présentation du chat Adobe CX Enterprise Coworker](https://experienceleague.adobe.com/fr/docs/coworker/content/chat/overview){target="_blank"}. Pour obtenir des instructions sur l’ouverture de l’application et le démarrage de conversations, utilisez le [guide de l’interface Coworker](https://experienceleague.adobe.com/fr/docs/coworker/content/chat/ui-guide){target="_blank"}.
 
 ## Compétences en parcours {#skills}
 

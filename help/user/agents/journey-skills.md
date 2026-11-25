@@ -50,7 +50,7 @@ Pour les identifiants de compétence de recherche, de création et de règles et
 * [Conseils sur la création de Parcours](#journey-creation-skills) : préparez un résumé et passez en revue un brouillon avant la création.
 * [Conseils sur l’observabilité des Parcours](#journey-observability-skills) : posez des questions sur la manière dont les comptes et les personnes se déplacent sur les parcours actifs.
 
-Pour obtenir des instructions sur l’ouverture de l’application et le démarrage de conversations, utilisez le [guide de l’interface Coworker](https://experienceleague.adobe.com/en/docs/coworker/content/chat/ui-guide){target="_blank"}.
+Pour obtenir des instructions sur l’ouverture de l’application et le démarrage de conversations, utilisez le [guide de l’interface Coworker](https://experienceleague.adobe.com/fr/docs/coworker/content/chat/ui-guide){target="_blank"}.
 
 ## Compétences en création de parcours {#journey-creation-skills}
 
