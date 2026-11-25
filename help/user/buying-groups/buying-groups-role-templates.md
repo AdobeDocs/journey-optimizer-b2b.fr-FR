@@ -18,7 +18,7 @@ level_v2:
     internal-label: Beginner
 autotag-review: 2026-03-30T21:37:51.618Z
 TQID: https://experienceleague.adobe.com/e1CT6SECzRUs4GDSIVB4okY7rvhXaedeec0k27r-6aA
-source-git-commit: 0ce0bd0bae3557e780ec960f5e01b3ee9a57100d
+source-git-commit: 81b4844bc7b333baaa2218639a542fefd512102f
 workflow-type: tm+mt
 source-wordcount: '1454'
 ht-degree: 5%
@@ -33,7 +33,7 @@ Sur un marché B2B, plusieurs personnes prennent généralement des décisions d
 
 ## Compétences d’audience
 
-Utilisez les [compétences d’audience pour les comptes B2B et les personnes](../agents/audience-agent-b2b.md) pour générer un modèle de rôle de groupe d’achats à partir de la détection d’intention propriétaire et du mappage de persona. Dans le flux guidé, vous pouvez identifier les personnes liées à un produit, passer en revue les mappages rôle-à-rôle recommandés par l’IA et affiner le modèle avec du langage naturel avant de le publier.
+Utilisez les [compétences d’audience pour les comptes B2B et les personnes](../agents/audience-skills-b2b.md) pour générer un modèle de rôle de groupe d’achats à partir de la détection d’intention propriétaire et du mappage de persona. Dans le flux guidé, vous pouvez identifier les personnes liées à un produit, passer en revue les mappages rôle-à-rôle recommandés par l’IA et affiner le modèle avec du langage naturel avant de le publier.
 
 **Invites à essayer :**
 
@@ -143,7 +143,7 @@ Chaque rôle que vous définissez pour le modèle utilise un ensemble de filtres
 
      Exemple de condition de modèle de rôles ![utilisant le titre de la fonction](assets/roles-template-condition-example-job-title.png){width="700" zoomable="yes"}
 
-   * S’il existe des objets personnalisés configurés liés aux personnes [&#x200B; définies dans les schémas relationnels XDM](../admin/xdm-field-management.md#relational-schemas), développez la liste des **[!UICONTROL objets personnalisés]** pour les utiliser dans la condition de rôle.
+   * S’il existe des objets personnalisés configurés liés aux personnes [ définies dans les schémas relationnels XDM](../admin/xdm-field-management.md#relational-schemas), développez la liste des **[!UICONTROL objets personnalisés]** pour les utiliser dans la condition de rôle.
 
      ![Le modèle de rôles ajoute une condition d&#39;objet personnalisée](assets/roles-template-role-condition-custom-object.png){width="700" zoomable="yes"}
 
@@ -173,7 +173,7 @@ Voir la section [Scores d’exhaustivité](./completeness-scores.md) pour obteni
 
 1. Dans la boîte de dialogue, modifiez, si nécessaire, la valeur **[!UICONTROL Membres requis]** pour chaque rôle défini.
 
-   Vous pouvez saisir la valeur ou cliquer sur **&plus;** ou **−** pour augmenter ou diminuer la valeur.
+   Vous pouvez saisir la valeur ou cliquer sur **&amp;plus;** ou **−** pour augmenter ou diminuer la valeur.
 
    ![Boîte de dialogue des paramètres de score d&#39;exhaustivité du modèle de rôles](./assets/buying-group-details-edit-roles-completeness-settings-dialog.png){width="450"}
 
@@ -225,4 +225,4 @@ Vous pouvez supprimer un modèle de rôles s&#39;il a le statut _Brouillon_.
 
 ## Vidéo de présentation {#overview-video}
 
->[!VIDEO](https://video.tv.adobe.com/v/3453301/?captions=fre_fr&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3433079/?learn=on)
