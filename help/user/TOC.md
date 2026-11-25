@@ -1,9 +1,9 @@
 ---
 user-guide-title: Documentation de Journey Optimizer B2B Edition
 user-guide-description: Découvrez Adobe Journey Optimizer B2B Edition et comment l’utiliser pour orchestrer les parcours des comptes et des groupes d’achat grâce à une IA générative intégrée et une automatisation de pointe.
-source-git-commit: 5c2beb7a315bf8f671f594b9c241a7e24e8328dc
+source-git-commit: 81b4844bc7b333baaa2218639a542fefd512102f
 workflow-type: tm+mt
-source-wordcount: '471'
+source-wordcount: '473'
 ht-degree: 78%
 ---
 
@@ -34,9 +34,10 @@ ht-degree: 78%
   + [Activer l’accès](./ai-coworker/enable-ai-access.md)
   + [Conseils sur les questions](./ai-coworker/question-guidance.md)
   + [Scores d’intention](./ai-coworker/intent-scores.md)
-  + Compétences des collègues {#coworker-skills}
-    + [Compétences en audience pour les comptes et les personnes B2B](./agents/audience-agent-b2b.md)
-    + [Compétences en parcours pour B2B](./agents/journey-agent.md)
+  + CX Enterprise Coworker {#coworker-skills}
+    + [Présentation](./agents/coworker-overview.md)
+    + [Compétences en audience pour les comptes et les personnes B2B](./agents/audience-skills-b2b.md)
+    + [Compétences en parcours pour B2B](./agents/journey-skills.md)
 + Tableaux de bord intelligents {#dashboards}
   + [Tableau de bord des informations](./dashboards/intelligent-dashboard.md)
   + [Tableau de bord de l’engagement](./dashboards/engagement-dashboard.md)
