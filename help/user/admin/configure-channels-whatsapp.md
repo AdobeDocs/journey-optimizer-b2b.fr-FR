@@ -54,11 +54,11 @@ Avant de configurer le canal WhatsApp, assurez-vous que vous disposez des élém
 
 Les limites suivantes s’appliquent au canal WhatsApp :
 
-* Adobe Journey Optimizer B2B Edition n’est **pas conforme à la loi HIPAA et non conforme à la loi HIPAA**. En outre, les fournisseurs tiers ne sont pas couverts par la loi Adobe BAA. Les clientes et les clients sont responsables de leur propre conformité et de la validation de leurs fournisseurs.
+* Adobe Journey Optimizer B2B Edition **n’est pas conforme à la loi HIPAA et n’est pas conforme à la loi HIPAA**. En outre, les fournisseurs tiers ne sont pas couverts par la loi Adobe BAA. Les clientes et les clients sont responsables de leur propre conformité et de la validation de leurs fournisseurs.
 
 * Les messages de réponse automatisés ou prédéfinis ne sont pas encore pris en charge.
 
-* Depuis avril 2025, Meta a suspendu l&#39;envoi de modèles de messages marketing aux utilisateurs de WhatsApp avec un numéro de téléphone américain (+1 indicatif et indicatif régional). [En savoir plus dans la documentation de Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/)
+* Depuis avril 2025, Meta a suspendu l&#39;envoi de modèles de messages marketing aux utilisateurs de WhatsApp avec un numéro de téléphone américain (+1 indicatif et indicatif régional). [En savoir plus dans la documentation Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/)
 
 * La fonctionnalité d’intégration native ne permet pas l’intégration de prestataires de services professionnels (BSP) tiers.
 
@@ -82,34 +82,34 @@ Effectuez les tâches suivantes :
 
 1. Dans le panneau, développez **[!UICONTROL Paramètres WhatsApp]** et sélectionnez **[!UICONTROL Informations d’identification de l’API]**.
 
-   ![Administration > Canaux avec les paramètres WhatsApp développés](./assets/config-whatsapp-channels.png){width="800" zoomable="yes"}
+   ![Administration > Canaux avec les paramètres WhatsApp étendus](./assets/config-whatsapp-channels.png){width="800" zoomable="yes"}
 
-1. Cliquez sur **[!UICONTROL Créer des informations d’identification d’API]** en haut à droite.
+1. Cliquez sur **[!UICONTROL Créer de nouvelles informations d’identification d’API]** en haut à droite.
 
 1. Configurez vos informations d’identification dʼAPI comme indiqué ci-dessous :
 
    * **[!UICONTROL Nom]** - Saisissez un nom unique pour les informations d’identification
-   * **[!UICONTROL Jeton API]** - Saisissez votre jeton API. Pour plus d&#39;informations, consultez la documentation de Meta [&#128279;](https://developers.facebook.com/blog/post/2022/12/05/auth-tokens/).
-   * **[!UICONTROL Identifiant de compte professionnel]** - Saisissez le numéro unique associé à votre portefeuille professionnel. Pour plus d&#39;informations, consultez la documentation de Meta [&#128279;](https://www.facebook.com/business/help/1181250022022158?id=180505742745347).
+   * **[!UICONTROL Jeton API]** - Saisissez votre jeton API. Pour plus d’informations, consultez la [documentation de Meta](https://developers.facebook.com/blog/post/2022/12/05/auth-tokens/).
+   * **[!UICONTROL Identifiant du compte professionnel]** - Saisissez le numéro unique associé à votre portefeuille professionnel. Pour plus d’informations, consultez la [documentation de Meta](https://www.facebook.com/business/help/1181250022022158?id=180505742745347).
 
-   ![Paramètres WhatsApp - Informations d’identification de l’API &#x200B;](./assets/config-whatsapp-channels-api-credentials.png){width="500" zoomable="yes"}
+   ![Informations d’identification de l’API des paramètres de WhatsApp ](./assets/config-whatsapp-channels-api-credentials.png){width="500" zoomable="yes"}
 
 1. Cliquez sur **[!UICONTROL Continuer]**.
 
-1. Choisissez le **[!UICONTROL compte professionnel WhatsApp]** que vous souhaitez connecter à vos identifiants d&#39;API WhatsApp.
+1. Choisissez le **[!UICONTROL compte professionnel WhatsApp]** que vous souhaitez connecter à vos informations d&#39;identification d&#39;API WhatsApp.
 
-   ![Sélectionnez le compte professionnel à l’aide des informations d’identification de l’API des paramètres WhatsApp](./assets/config-whatsapp-channels-api-credentials-details.png){width="500" zoomable="yes"}
+   ![Sélectionner le compte professionnel](./assets/config-whatsapp-channels-api-credentials-details.png){width="500" zoomable="yes"} à l’aide des informations d’identification de l’API Paramètres WhatsApp
 
-1. Sélectionnez le **[!UICONTROL Nom de l’expéditeur]** à utiliser pour envoyer des messages WhatsApp.
+1. Select **[!UICONTROL Nom de l&#39;expéditeur]** à utiliser pour envoyer des messages WhatsApp.
 
    Les paramètres des numéros de téléphone sont automatiquement renseignés :
 
-   * **Évaluation de la qualité** : reflète les commentaires des clients concernant les messages envoyés au cours des dernières 24 heures.
+   * **Note de qualité** : reflète les commentaires des clients pour les messages envoyés au cours des dernières 24 heures.
      * Vert : haute qualité
      * Jaune : qualité moyenne
      * Rouge : faible qualité
 
-     Pour plus d’informations, voir [_Évaluation de la qualité_](https://www.facebook.com/business/help/766346674749731#) dans la documentation de Meta.
+     Pour plus d’informations, voir [_Indice de qualité_](https://www.facebook.com/business/help/766346674749731#) dans la documentation de Meta.
 
    * **Débit** - Indique le taux auquel votre numéro de téléphone peut envoyer des messages.
 
@@ -123,14 +123,14 @@ Si les informations d’identification envoyées ne sont pas valides, le systèm
 
 Si vous rencontrez une erreur HTTP 500 lors de la configuration des informations d’identification de l’API WhatsApp, suivez ces étapes de dépannage :
 
-1. Vérification des droits Adobe - Vérifiez que le droit _cjm_ whatsapp_ est configuré pour votre organisation.
+1. Vérifiez vos droits Adobe - Vérifiez que votre organisation dispose des droits _cjm_ whatsapp_ configurés.
 
    Sans ce droit, le canal WhatsApp ne peut pas être configuré.
 
 1. Validez les champs du compte professionnel - Vérifiez que tous les champs obligatoires sont corrects :
 
    * Jeton API : doit être un jeton d’accès [Meta valide avec les autorisations appropriées](https://developers.facebook.com/blog/post/2022/12/05/auth-tokens/).
-   * Identifiant du compte professionnel - Doit correspondre exactement à votre [identifiant du compte professionnel &#x200B;](https://www.facebook.com/business/help/1181250022022158?id=180505742745347).
+   * Identifiant du compte professionnel - Doit correspondre exactement à votre [identifiant du compte professionnel Meta](https://www.facebook.com/business/help/1181250022022158?id=180505742745347).
 
 1. Tester les informations d’identification en externe - Pour confirmer si le problème implique la gestion des informations d’identification ou des informations d’identification Journey Optimizer B2B Edition, vérifiez vos informations d’identification à l’aide de l’API Meta.
 
@@ -153,7 +153,7 @@ do we have advanced logs? How are they enabled?
 >[!CONTEXTUALHELP]
 >id="ajo_b2b_admin_whatsapp-webhook-inbound-keyword"
 >title="Saisir vos mots-clés"
->abstract="Vous pouvez définir des mots-clés pour déclencher des réponses automatiques spécifiques en fonction du texte des utilisateurs et utilisatrices. Les mots-clés ne sont pas sensibles à la casse (arrêter et ARRÊTER sont traités de la même manière)."
+>abstract="Vous pouvez définir des mots-clés pour déclencher des réponses automatiques spécifiques en fonction du texte des utilisateurs et utilisatrices. Les mots-clés ne respectent pas la casse (arrêter et ARRÊTER sont traités de la même manière)."
 
 >[!CONTEXTUALHELP]
 >id="ajo_b2b_admin-whatsapp-webhook-webhook-url"
@@ -167,11 +167,11 @@ do we have advanced logs? How are they enabled?
 
 >[!BEGINSHADEBOX]
 
-![Icône Autorisations &#x200B;](../../assets/do-not-localize/icon_permissions-outline.svg) Ces étapes nécessitent les [autorisations suivantes pour le rôle utilisateur affecté dans Experience Platform &#x200B;](./user-management.md#b2b-product-permissions) :
+![Icône Autorisations AEP](../../assets/do-not-localize/icon_permissions-outline.svg) Ces étapes nécessitent les [autorisations suivantes pour votre rôle d’utilisateur affecté dans Experience Platform](./user-management.md#b2b-product-permissions) :
 
-* **[!UICONTROL Configurations de canal B2B]** - `Manage B2B Channels`
-* **[!UICONTROL Configurations de canal B2B]** - `Manage B2B WhatsApp Settings`
-* **[!UICONTROL Configurations de canal B2B]** - `Manage B2B WhatsApp Presets`
+* **[!UICONTROL Configurations Du Canal B2B]** - `Manage B2B Channels`
+* **[!UICONTROL Configurations Du Canal B2B]** - `Manage B2B WhatsApp Settings`
+* **[!UICONTROL Configurations Du Canal B2B]** - `Manage B2B WhatsApp Presets`
 
 >[!ENDSHADEBOX]
 
@@ -183,48 +183,48 @@ Les Webhooks permettent à Journey Optimizer B2B Edition de recevoir des message
 
 Une fois les informations d’identification de l’API WhatsApp créées, vous pouvez configurer les Webhooks.
 
-1. Dans le panneau de navigation, sélectionnez **[!UICONTROL WhatsApp Webhooks]**.
+1. Dans le panneau de navigation, sélectionnez **[!UICONTROL Webhooks WhatsApp]**.
 
-1. Cliquez sur **[!UICONTROL Créer un Webhook]**.
+1. Cliquez Sur **[!UICONTROL Créer Un Webhook]**.
 
 1. Saisissez un **[!UICONTROL Nom]** pour la configuration webhook.
 
 1. Pour **[!UICONTROL Configuration]**, sélectionnez les informations d’identification d’API (créées lors de la tâche précédente) à associer au webhook.
 
-1. Pour la **[!UICONTROL catégorie de mots-clés entrants]**, choisissez une catégorie pour définir les mots-clés et le message de réponse :
+1. Pour la catégorie **[!UICONTROL Mot-clé entrant]**, choisissez une catégorie pour définir les mots-clés et le message de réponse :
 
-   * **[!UICONTROL Opt-in]** - Les utilisateurs doivent activement accepter de recevoir des messages WhatsApp, souvent gérés par le biais de formulaires sur votre site Web ou application.
-   * **[!UICONTROL Opt-out]** - Pour marquer automatiquement les utilisateurs comme exclus, configurez votre webhook pour écouter des expressions telles que `Stop` ou `No Message`.
-   * **[!UICONTROL Aide]** - Autorisez les systèmes automatisés à détecter lorsqu’un utilisateur envoie des `HELP` (ou des mots-clés similaires tels que `Unknown`) et à répondre avec des informations spécifiques de manière automatisée, telles que des instructions de service.
+   * **[!UICONTROL Opt-in]** - Les utilisateurs doivent accepter de recevoir des messages WhatsApp, souvent gérés par le biais de formulaires sur votre site web ou application.
+   * **[!UICONTROL Opt-out]** - Pour marquer automatiquement les utilisateurs comme opt-out, configurez votre webhook pour écouter des expressions telles que `Stop` ou `No Message`.
+   * **[!UICONTROL Aide]** - Autorisez les systèmes automatisés à détecter lorsqu&#39;un utilisateur envoie `HELP` (ou des mots-clés similaires tels que `Unknown`) et à répondre avec des informations spécifiques de manière automatisée, telles que des instructions de service.
    * **[!UICONTROL Par défaut]** - Gérer les messages entrants qui ne correspondent pas à des mots-clés définis spécifiquement. Il sert de catégorie de secours pour activer le suivi des événements (tels que les rapports d’ouverture et de diffusion) dans les jeux de données Adobe Experience Platform.
 
    Lorsque vous sélectionnez la catégorie de mots-clés, les mots-clés par défaut sont renseignés.
 
-1. Pour **[!UICONTROL Saisir un mot-clé]**, vous pouvez saisir un mot-clé personnalisé et cliquer sur _Ajouter_ ( **+** ).
+1. Pour **[!UICONTROL Saisissez un mot-clé]**, vous pouvez saisir un mot-clé personnalisé et cliquer sur _Ajouter_ ( **+** ).
 
    Vous pouvez ajouter plusieurs mots-clés par catégorie.
 
    >[!NOTE]
    >
-   >Les mots-clés ne sont pas sensibles à la casse (`stop` et `STOP` sont traités de la même manière).
+   >Les mots-clés ne respectent pas la casse (`stop` et `STOP` sont traités de la même manière).
 
-1. Saisissez le **[!UICONTROL Message de réponse]** à envoyer automatiquement lorsqu&#39;un message reçu correspond à un mot-clé de cette catégorie.
+1. Saisissez le **[!UICONTROL Message de réponse]** à envoyer automatiquement lorsqu&#39;un message reçu correspond à un mot-clé dans cette catégorie.
 
-   ![Webhooks des paramètres de WhatsApp avec mots-clés d&#39;Opt-in et message de réponse](./assets/config-whatsapp-channels-webhooks.png){width="500" zoomable="yes"}
+   ![Webhooks des paramètres de WhatsApp avec mots-clés d&#39;accord préalable et message de réponse](./assets/config-whatsapp-channels-webhooks.png){width="500" zoomable="yes"}
 
 1. Pour chaque catégorie de mots-clés supplémentaire que vous souhaitez configurer, cliquez sur _Ajouter_ (**+**) dans le coin supérieur droit et répétez les étapes 5 à 7.
 
-1. Cliquez sur **[!UICONTROL Envoyer]** pour enregistrer la configuration du webhook.
+1. Cliquez sur **[!UICONTROL Envoyer]** pour enregistrer la configuration webhook.
 
 ### Copiez le jeton et l’URL
 
 Une fois le webhook envoyé, vous pouvez récupérer les valeurs du jeton et de l’URL, puis l’enregistrer dans Meta.
 
-1. Dans la liste **[!UICONTROL WhatsApp Webhooks]**, cliquez sur l’icône d’édition ( ![icône d’édition](../assets/do-not-localize/icon-edit.svg) ) correspondant au webhook que vous avez créé.
+1. Dans la liste **[!UICONTROL Webhooks WhatsApp]**, cliquez sur l’icône de modification ( ![icône de modification](../assets/do-not-localize/icon-edit.svg) ) pour le webhook que vous avez créé.
 
 1. Copiez les valeurs **[!UICONTROL Jeton de vérification]** et **[!UICONTROL URL Webhook]**.
 
-   ![Paramètres de WhatsApp Paramètres webhook pour copier l&#39;URL et vérifier le jeton](./assets/config-whatsapp-channels-webhooks-copy-token-url.png){width="500" zoomable="yes"}
+   ![Paramètres WhatsApp Paramètres webhook pour copier l&#39;URL et vérifier le jeton](./assets/config-whatsapp-channels-webhooks-copy-token-url.png){width="500" zoomable="yes"}
 
 1. Dans le portail [Meta pour les développeurs](https://developers.facebook.com/), accédez aux paramètres de votre application WhatsApp et configurez le webhook à l’aide des valeurs que vous avez copiées.
 
@@ -232,11 +232,11 @@ Une fois le webhook envoyé, vous pouvez récupérer les valeurs du jeton et de 
 
 >[!BEGINSHADEBOX]
 
-![Icône Autorisations &#x200B;](../../assets/do-not-localize/icon_permissions-outline.svg) Ces étapes nécessitent les [autorisations suivantes pour le rôle utilisateur affecté dans Experience Platform &#x200B;](./user-management.md#b2b-product-permissions) :
+![Icône Autorisations AEP](../../assets/do-not-localize/icon_permissions-outline.svg) Ces étapes nécessitent les [autorisations suivantes pour votre rôle d’utilisateur affecté dans Experience Platform](./user-management.md#b2b-product-permissions) :
 
-* **[!UICONTROL Configurations de canal B2B]** - `Manage B2B Channels`
-* **[!UICONTROL Configurations de canal B2B]** - `Manage B2B WhatsApp Settings`
-* **[!UICONTROL Configurations de canal B2B]** - `Manage B2B WhatsApp Presets`
+* **[!UICONTROL Configurations Du Canal B2B]** - `Manage B2B Channels`
+* **[!UICONTROL Configurations Du Canal B2B]** - `Manage B2B WhatsApp Settings`
+* **[!UICONTROL Configurations Du Canal B2B]** - `Manage B2B WhatsApp Presets`
 
 >[!ENDSHADEBOX]
 
@@ -248,13 +248,13 @@ Une configuration de canal définit les paramètres de diffusion utilisés lors 
 
 1. Cliquez sur **[!UICONTROL Créer une configuration de canal]** en haut à droite.
 
-1. Saisissez un **[!UICONTROL Nom]** et un **[!UICONTROL Description]** (facultatif) pour la configuration.
+1. Saisissez un **[!UICONTROL Nom]** et une **[!UICONTROL Description]** (facultatif) pour la configuration.
 
    >[!NOTE]
    >
    >Le nom doit commencer par une lettre (A-Z) et ne peut contenir que des caractères alphanumériques, des traits de soulignement (`_`), des points (`.`) et des tirets (`-`).
 
-1. Pour **[!UICONTROL Sélectionner le canal]**, choisissez `WhatsApp`.
+1. Pour le canal **[!UICONTROL Select]**, choisissez `WhatsApp`.
 
    <!-- 1. For **[!UICONTROL Marketing action]**, select one or more marketing actions to associate consent policies with this configuration. -->
 
@@ -264,14 +264,14 @@ Une configuration de canal définit les paramètres de diffusion utilisés lors 
 
    <!-- All consent policies associated with a selected marketing action are automatically leveraged in order to respect the preferences of your customers. For example, any WhatsApp message using that configuration in a journey is only sent to the profiles who have consented to receive WhatsApp messages from you. Profiles who have not consented to receive these communications are excluded. -->
 
-1. Sous _[!UICONTROL Paramètres WhatsApp]_, sélectionnez la **[!UICONTROL Configuration WhatsApp]** (informations d’identification de l’API) que vous avez créée lors de la tâche précédente.
+1. Sous _[!UICONTROL Paramètres WhatsApp]_, sélectionnez la **[!UICONTROL configuration WhatsApp]** (informations d’identification de l’API) que vous avez créée lors de la tâche précédente.
 
-1. Saisissez le **[!UICONTROL numéro de téléphone de l’expéditeur]** à utiliser pour la diffusion du message.
+1. Saisissez le **[!UICONTROL Numéro de téléphone de l’expéditeur]** à utiliser pour la diffusion du message.
 
    ![Détails de configuration du canal WhatsApp](./assets/config-whatsapp-channels-general-create.png){width="500" zoomable="yes"}
 
 1. (Ne s’applique pas actuellement à Journey Optimizer B2B Edition) Pour le **[!UICONTROL champ d’exécution WhatsApp]**, sélectionnez l’attribut de profil à utiliser comme numéro de téléphone prioritaire lorsque plusieurs numéros de téléphone sont disponibles pour un destinataire.
 
-1. Cliquez sur **[!UICONTROL Envoyer]** pour enregistrer, ou **[!UICONTROL Enregistrer en tant que brouillon]** pour terminer et envoyer la configuration ultérieurement.
+1. Cliquez sur **[!UICONTROL Envoyer]** pour enregistrer, ou sur **[!UICONTROL Enregistrer en tant que brouillon]** pour terminer et envoyer la configuration ultérieurement.
 
 La configuration s’affiche initialement avec un statut _Traitement_ pendant l’exécution des contrôles de validation. Lorsque toutes les vérifications réussissent, le statut passe à **_Actif_** et la configuration est prête à être sélectionnée lorsque les spécialistes marketing créent des messages WhatsApp dans des actions de parcours.
