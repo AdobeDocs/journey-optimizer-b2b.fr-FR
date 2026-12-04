@@ -35,9 +35,9 @@ level_v2:
 topic_v2:
   - id: f4e6943a-c91a-4134-a2c7-f4f20cfff2f0
     internal-label: Privacy
-source-git-commit: 21fbce544faf291ad01a3301a9981add95442097
+source-git-commit: d6d06ea60fad744b200e8c6ab19c16efe8a23d24
 workflow-type: tm+mt
-source-wordcount: '415'
+source-wordcount: '429'
 ht-degree: 2%
 ---
 # Consentement des messages de canal
@@ -45,6 +45,13 @@ ht-degree: 2%
 Adobe Journey Optimizer B2B Edition lit les préférences de consentement par personne stockées dans les profils XDM Adobe Experience Platform et les applique au moment de la diffusion des messages, dans le cadre des [contrôles de gouvernance](../admin/governance.md) de l’application. Les personnes qui se sont exclues d’un canal sont exclues de la diffusion avant l’envoi du contenu depuis le canal ou le fournisseur de messagerie en aval.
 
 Les sections suivantes décrivent comment Journey Optimizer B2B Edition évalue le consentement à l’heure d’envoi du message pour chaque canal pris en charge.
+
+>[!NOTE]
+>
+>Journey Optimizer B2B Edition ne prend actuellement pas en charge les fonctionnalités de consentement suivantes :
+>
+>* Politiques de consentement d’AEP
+>* Attributs de préférences marketing (`consents.marketing.preferred`)
 
 ## Adresse e-mail {#email}
 
@@ -58,12 +65,13 @@ Tenez compte des points suivants pour le consentement par e-mail :
 
 * Les personnes qui se sont désinscrites des e-mails peuvent recevoir des e-mails marqués comme opérationnels.
 * Les préférences au niveau de l’abonnement ne sont pas prises en charge.
+* Si vous utilisez également une instance Marketo Engage de production, consultez [Aligner les désinscriptions aux e-mails sur Marketo Engage](./opt-out-alignment.md).
 
-Pour consulter l’activité de désabonnement des e-mails envoyés, consultez le rapport [&#x200B; Performances des e-mails &#x200B;](../dashboards/email-performance-dashboard.md).
+Pour consulter l’activité de désabonnement des e-mails envoyés, consultez le [Rapport sur les performances des e-mails](../dashboards/email-performance-dashboard.md).
 
 ## SMS {#sms}
 
-Journey Optimizer B2B Edition évalue les attributs XDM suivants pour le consentement par SMS lors de l’envoi de messages par le biais du [&#x200B; canal SMS &#x200B;](../admin/configure-channels-sms.md) :
+Journey Optimizer B2B Edition évalue les attributs XDM suivants pour le consentement par SMS lors de l’envoi de messages par le [canal SMS](../admin/configure-channels-sms.md) :
 
 | Attribut XDM | `y` | `n` | Aucune valeur |
 | --- | --- | --- | --- |
@@ -80,7 +88,7 @@ Tenez compte des points suivants pour le consentement par SMS :
 
 ## WhatsApp {#whatsapp}
 
-Journey Optimizer B2B Edition évalue les attributs XDM suivants pour le consentement WhatsApp lors de l’envoi de messages par le biais d’un canal [WhatsApp](../admin/configure-channels-whatsapp.md) configuré :
+Journey Optimizer B2B Edition évalue les attributs XDM suivants pour le consentement WhatsApp lors de l’envoi de messages via un [canal WhatsApp](../admin/configure-channels-whatsapp.md) configuré :
 
 | Attribut XDM | `y` | `n` | Aucune valeur |
 | --- | --- | --- | --- |
@@ -89,13 +97,6 @@ Journey Optimizer B2B Edition évalue les attributs XDM suivants pour le consent
 
 Tenez compte des points suivants pour le consentement WhatsApp :
 
-* Si la valeur d’attribut WhatsApp globale (`consents.marketing.whatsApp.val`) est présente, elle est utilisée pour l’évaluation du consentement.
+* Si la valeur globale de l&#39;attribut WhatsApp (`consents.marketing.whatsApp.val`) est présente, elle est utilisée pour l&#39;évaluation du consentement.
 * Si la valeur d’attribut globale n’est pas présente, mais qu’une entrée spécifique à l’expéditeur est présente, l’entrée spécifique à l’expéditeur est utilisée pour l’évaluation du consentement.
 * Si aucune valeur n’est présente pour l’un des attributs, la personne est traitée comme ayant exercé son droit d’opposition.
-
-## Non pris en charge {#not-supported}
-
-Les fonctionnalités suivantes liées au consentement ne sont actuellement pas prises en charge dans Journey Optimizer B2B Edition :
-
-* Politiques de consentement d’AEP
-* Attributs de préférences marketing (`consents.marketing.preferred`)

@@ -1,10 +1,10 @@
 ---
 user-guide-title: Documentation de Journey Optimizer B2B Edition
 user-guide-description: Découvrez Adobe Journey Optimizer B2B Edition et comment l’utiliser pour orchestrer les parcours des comptes et des groupes d’achat grâce à une IA générative intégrée et une automatisation de pointe.
-source-git-commit: 81b4844bc7b333baaa2218639a542fefd512102f
+source-git-commit: d6d06ea60fad744b200e8c6ab19c16efe8a23d24
 workflow-type: tm+mt
-source-wordcount: '473'
-ht-degree: 78%
+source-wordcount: '480'
+ht-degree: 77%
 ---
 
 # Guide d’utilisation de Journey Optimizer B2B Edition {#user}
@@ -63,6 +63,9 @@ ht-degree: 78%
     + [Nœuds externes](./journeys/external-nodes.md)
   + [Détails du parcours](./journeys/journey-details.md)
 + Contenu de parcours {#journey-content}
+  + Gestion du marketing des canaux {#channel-marketing}
+    + [Présentation du consentement](./content/channels-consent-preferences.md)
+    + [Alignement du processus de désinscription aux e-mails](./content/opt-out-alignment.md)
   + [Canal SMS](./content/sms-authoring.md)
   + [Canal WhatsApp](./content/whatsapp-authoring.md)
   + Canal e-mail {#email-channel}
@@ -80,7 +83,6 @@ ht-degree: 78%
     + [Conception d’expériences web](./content/web-experience-design.md)
     + [Applications monopages](./content/web-single-page-applications.md)
   + [Jetons de personnalisation sur mesure](./content/personalization-my-tokens.md)
-  + [Préférences de consentement](./content/channels-consent-preferences.md)
 + Audiences {#audiences}
   + [Audiences Experience Platform](./audiences/account-audience-overview.md)
   + [Cibler des audiences externes](./audiences/target-external-audience.md)
@@ -161,7 +163,7 @@ ht-degree: 78%
     + [Modèles d’IA générative](./content/generative-ai-models.md)
   + [Thèmes de marque](./content/brand-themes.md)
   + [IA générative pour le contenu](./content/generative-ai-content.md)
-  + [Évaluation de contenu](./content/content-evaluation.md)
+  + [Évaluation du contenu](./content/content-evaluation.md)
   + [Contenu conditionnel](./content/conditional-content.md)
   + [Accessibilité du contenu](./content/accessible-content.md)
   + Personnalisation {#personalization}
