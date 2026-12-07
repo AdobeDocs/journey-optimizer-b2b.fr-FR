@@ -35,11 +35,11 @@ Dans Journey Optimizer B2B Edition, les parcours sont des plans marketing automa
 
 Journey Optimizer B2B Edition prend en charge deux types de parcours :
 
-* parcours de compte **- Rationalisez la génération de la demande et la qualification des groupes d’achat et stimulez la demande qualifiée pour vos programmes d’acquisition, de vente incitative/croisée et de rétention.** Paramétrez des parcours personnalisés pour chaque groupe d’achat et membre du groupe d’achat à l’aide d’un engagement automatisé par e-mail, SMS, événement, etc.
+* **parcours de compte** - Rationalisez la génération de la demande et la qualification des groupes d&#39;achat et stimulez la demande qualifiée pour vos programmes d&#39;acquisition, de vente incitative/croisée et de rétention. Paramétrez des parcours personnalisés pour chaque groupe d’achat et membre du groupe d’achat à l’aide d’un engagement automatisé par e-mail, SMS, événement, etc.
 
   ![Vidéo](../../assets/do-not-localize/icon-video.svg){width="30"} [Regardez la vidéo de présentation du parcours de compte](#overview-video)
 
-* parcours de personne **- Orchestrez le marketing basé sur les prospects à l’aide des audiences et des données Experience Platform.** Avec les parcours de personne, vos opérations marketing ne dépendent pas de Marketo Engage ou de solutions de contournement pour les chaînes d’outils Adobe Campaign/B2C afin qu’elles puissent prendre en charge les cas d’utilisation B2B.
+* **parcours de personne** - Orchestrez le marketing basé sur les prospects à l’aide des audiences et des données Experience Platform. Avec les parcours de personne, vos opérations marketing ne dépendent pas de Marketo Engage ou de solutions de contournement pour les chaînes d’outils Adobe Campaign/B2C afin qu’elles puissent prendre en charge les cas d’utilisation B2B.
 
   Utilisé de concert avec les parcours de compte et les groupes d’achat, un parcours de personne peut fournir aux marketeurs le pouvoir d’appliquer une orchestration complète au parcours d’achat.
 
@@ -55,17 +55,17 @@ Pour commencer à utiliser votre premier parcours :
 
 >[!BEGINTABS]
 
->[!TAB parcours de compte] 
+>[!TAB parcours de compte]
 
-Dans le volet de navigation de gauche, développez **[!UICONTROL Gestion des Parcours]** puis cliquez sur **[!UICONTROL parcours de compte]**.
+Dans le volet de navigation de gauche, développez **[!UICONTROL Gestion des Parcours]** et cliquez sur **[!UICONTROL parcours de compte]**.
 
 Saisissez du texte dans l’outil _Rechercher_ en haut de la liste pour filtrer la liste affichée par nom.
 
 ![Filtrage de la liste des parcours de compte](./assets/account-journeys-list-search-filter.png){width="800" zoomable="yes"}
 
->[!TAB parcours de personne] 
+>[!TAB parcours de personne]
 
-Dans le volet de navigation de gauche, développez **[!UICONTROL Gestion des Parcours]** puis cliquez sur **[!UICONTROL parcours de personne]**.
+Dans le volet de navigation de gauche, développez **[!UICONTROL Gestion des Parcours]** et cliquez sur **[!UICONTROL parcours de personne]**.
 
 Saisissez du texte dans l’outil _Rechercher_ en haut de la liste pour filtrer la liste affichée par nom.
 
@@ -85,14 +85,14 @@ La page de liste parcours comprend les colonnes suivantes :
 * [!UICONTROL Dernière mise à jour par]
 * [!UICONTROL Publié sur]
 * [!UICONTROL Publié par]
-* [!UICONTROL &#x200B; Date de début &#x200B;]
-* [!UICONTROL &#x200B; Date de fin &#x200B;]
+* [!UICONTROL Date de début]
+* [!UICONTROL Date de fin]
 
-Vous pouvez trier la liste par _[!UICONTROL Statut]_, _[!UICONTROL Date de création]_ ou _[!UICONTROL Dernière mise à jour]_ en cliquant sur l’en-tête de colonne.
+Vous pouvez trier la liste par _[!UICONTROL État]_, _[!UICONTROL Date de création]_ ou _[!UICONTROL Dernière mise à jour]_ en cliquant sur l’en-tête de colonne.
 
 Pour personnaliser (afficher/masquer) les colonnes affichées dans le tableau, cliquez sur l’icône _Personnaliser le tableau_ ( ![Personnaliser le tableau](../assets/do-not-localize/icon-column-settings.svg) ) dans le coin supérieur droit. Cochez ou décochez les cases de la boîte de dialogue, puis cliquez sur **[!UICONTROL Appliquer]**.
 
-![Choisissez les colonnes à afficher dans la liste parcours &#x200B;](./assets/account-journeys-list-columns.png){width="800" zoomable="yes"}
+![Choisissez les colonnes à afficher dans la liste des parcours](./assets/account-journeys-list-columns.png){width="800" zoomable="yes"}
 
 ### Statut du parcours
 
@@ -100,11 +100,11 @@ Le statut d’un parcours peut changer en fonction des actions que vous applique
 
 | Statut | Description | Actions disponibles |
 | ------ | ----------- | ----------------- |
-| _&#x200B;**Brouillon**&#x200B;_ | Parcours dépublié modifiable. | <li>[Publier](./create-publish-journey.md#publish-a-journey)<li>[Dupliquer](#duplicate-journey) <li>[Supprimer](#delete-journey) |
-| _&#x200B;**Actif**&#x200B;_ | Le statut du parcours passe de _Brouillon_ à _Actif_ lorsqu’un parcours est publié. Dans ce statut, il n’est plus modifiable. | <li>[Dupliquer](#duplicate-journey)<li>[Fermer aux nouvelles entrées](#close-to-new-entries) <li>[Abandonner](#abort-journey) |
-| _&#x200B;**Fermé aux nouvelles entrées**&#x200B;_ | Le statut du parcours passe de _Actif_ à _Fermé aux nouvelles entrées_ lorsque vous cliquez sur [!UICONTROL Fermer aux nouvelles entrées] dans le volet de navigation supérieur. | <li>[Dupliquer](#duplicate-journey) <li>[Abandonner](#abort-journey) |
-| _&#x200B;**Abandonné**&#x200B;_ | Le statut du parcours passe de _Actif_ ou _Fermé aux nouvelles entrées_ lorsque vous abandonnez un parcours. Vous ne pouvez pas redémarrer un parcours abandonné. | <li>[Dupliquer](#duplicate-journey) <li>[Supprimer](#delete-journey) |
-| _&#x200B;**Terminé**&#x200B;_ | Lorsque tous les membres de l’audience de compte ou de personne d’un parcours ont terminé le parcours, le statut passe de _Actif_ ou _Fermé aux nouvelles entrées_ à _Terminé_. | <li>[Dupliquer](#duplicate-journey) <li>[Supprimer](#delete-journey) |
+| _**Brouillon**_ | Parcours dépublié modifiable. | <li>[Publier](./create-publish-journey.md#publish-a-journey)<li>[Dupliquer](#duplicate-journey) <li>[Supprimer](#delete-journey) |
+| _**Actif**_ | Le statut du parcours passe de _Brouillon_ à _Actif_ lorsqu’un parcours est publié. Dans ce statut, il n’est plus modifiable. | <li>[Dupliquer](#duplicate-journey)<li>[Fermer aux nouvelles entrées](#close-to-new-entries) <li>[Abandonner](#abort-journey) |
+| _**Fermé aux nouvelles entrées**_ | Le statut du parcours passe de _Actif_ à _Fermé aux nouvelles entrées_ lorsque vous cliquez sur [!UICONTROL Fermer aux nouvelles entrées] dans le volet de navigation supérieur. | <li>[Dupliquer](#duplicate-journey) <li>[Abandonner](#abort-journey) |
+| _**Abandonné**_ | Le statut du parcours passe de _Actif_ ou _Fermé aux nouvelles entrées_ lorsque vous abandonnez un parcours. Vous ne pouvez pas redémarrer un parcours abandonné. | <li>[Dupliquer](#duplicate-journey) <li>[Supprimer](#delete-journey) |
+| _**Terminé**_ | Lorsque tous les membres de l’audience de compte ou de personne d’un parcours ont terminé le parcours, le statut passe de _Actif_ ou _Fermé aux nouvelles entrées_ à _Terminé_. | <li>[Dupliquer](#duplicate-journey) <li>[Supprimer](#delete-journey) |
 
 ## Mappages de parcours
 
@@ -118,7 +118,7 @@ L’en-tête de chaque mappage de parcours comprend :
 * Outil de modification du nom du parcours (![icône Modifier](../assets/do-not-localize/icon-edit.svg) _Icône Modifier_)
 * [Statut](#journey-status) du parcours
 
-À partir du mappage de parcours, vous pouvez [Ajouter les nœuds](./create-publish-journey.md#add-a-node) et [définir le flux de parcours &#x200B;](./create-publish-journey.md#add-and-delete-a-path).
+À partir du mappage de parcours, vous pouvez [ajouter les nœuds](./create-publish-journey.md#add-a-node) et [définir le flux de parcours](./create-publish-journey.md#add-and-delete-a-path).
 
 ## Actions de parcours
 
@@ -130,7 +130,7 @@ Si vous abandonnez (arrêtez) un parcours actif ou planifié, les comptes ou les
 
 >[!IMPORTANT]
 >
->Lorsque le parcours est utilisé dans un autre parcours à partir d’un nœud _Prendre une action_ avec l’action _[!UICONTROL Ajouter un compte à un (autre) Parcours]_, l’abandon du parcours bloque cette action dans ce parcours.
+>Lorsque le parcours est utilisé dans un autre parcours à partir d’un nœud _Effectuer une action_ avec l’action _[!UICONTROL Ajouter un compte à (un autre) Parcours]_, l’abandon du parcours bloque cette action dans ce parcours.
 
 1. Cliquez sur le nom du parcours pour l’ouvrir.
 
@@ -146,7 +146,7 @@ Si vous fermez un parcours actif, les comptes actuellement dans le parcours cont
 
 >[!IMPORTANT]
 >
->Lorsque le parcours est utilisé dans un autre parcours à partir d’un nœud _Prendre une action_ avec l’action _[!UICONTROL Ajouter un compte à un (autre) Parcours]_, le fait de le fermer à de nouvelles entrées bloque cette action de ce parcours.
+>Lorsque le parcours est utilisé dans un autre parcours à partir d’un nœud _Effectuer une action_ avec l’action _[!UICONTROL Ajouter un compte à (un autre) Parcours]_, la fermer à de nouvelles entrées bloque cette action à partir de ce parcours.
 
 1. Cliquez sur le nom du parcours pour l’ouvrir.
 
@@ -158,7 +158,7 @@ Si vous fermez un parcours actif, les comptes actuellement dans le parcours cont
 
 Une action de duplication est similaire à une fonction de clonage, mais le parcours dupliqué n’inclut aucune ressource de contenu de parcours créée. Vous pouvez dupliquer les détails du parcours ou une simple _structure_ de la structure de flux et de chemin d’accès.
 
-1. Cliquez sur l’icône _Plus_ (**...**) en regard du nom du parcours et choisissez **[!UICONTROL Dupliquer]**.
+1. Cliquez sur l&#39;icône _Plus_ (**...**) à côté du nom du parcours et choisissez **[!UICONTROL Dupliquer]**.
 
    ![Clic sur l’icône ... et sélection de Dupliquer](./assets/account-journeys-list-more-menu.png){width="450"}
 
@@ -190,7 +190,7 @@ Une action de duplication est similaire à une fonction de clonage, mais le parc
 
 Utilisez une action de suppression pour supprimer définitivement un parcours. Vous ne pouvez pas supprimer un parcours actif ou planifié.
 
-1. Cliquez sur l’icône _Plus_ (**...**) en regard du nom du parcours et choisissez **[!UICONTROL Supprimer]**.
+1. Cliquez sur l&#39;icône _Plus_ (**...**) à côté du nom du parcours et choisissez **[!UICONTROL Supprimer]**.
 
    Selon le statut du parcours, vous pouvez également accéder à l’action de suppression à partir des détails du parcours ou de la carte des parcours :
 
@@ -202,9 +202,9 @@ Utilisez une action de suppression pour supprimer définitivement un parcours. V
 
 ## Vérifier la progression du compte
 
-Pour un parcours de compte publié avec le statut _En ligne_, _Fermé aux nouvelles entrées_, _Abandonné_ ou _Terminé_, ouvrez le mappage de parcours afin de consulter la progression du compte pour les nœuds de parcours. Chaque nœud de la carte affiche le nombre de comptes à atteindre ce nœud et, pour les parcours actifs, le nombre de comptes actuellement sur ce nœud.
+Pour un parcours de compte publié dans un statut _Actif_, _Fermé aux nouvelles entrées_, _Abandonné_ ou _Terminé_, ouvrez le mappage de parcours pour consulter la progression du compte pour les nœuds de parcours. Chaque nœud de la carte affiche le nombre de comptes à atteindre ce nœud et, pour les parcours actifs, le nombre de comptes actuellement sur ce nœud.
 
-![Informations sur la progression du compte pour les nœuds de parcours &#x200B;](./assets/node-account-progression-observability.png){width="400"}
+![Informations sur la progression du compte pour les nœuds de parcours ](./assets/node-account-progression-observability.png){width="400"}
 
 Lorsque vous sélectionnez le nœud, cliquez sur le numéro pour afficher la liste des comptes qui y sont entrés ou qui se trouvent actuellement à cette étape du parcours.
 
@@ -212,4 +212,4 @@ Lorsque vous sélectionnez le nœud, cliquez sur le numéro pour afficher la lis
 
 ## Vidéo de présentation du parcours de compte {#overview-video}
 
->[!VIDEO](https://video.tv.adobe.com/v/3443209/?captions=fre_fr&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3443202/?learn=on)
