@@ -40,7 +40,7 @@ La configuration de Journey Optimizer B2B Edition comprend la configuration des 
 
 >[!AVAILABILITY]
 >
->- Pour que vos schémas B2B soient qualifiés dans [Real-Time Customer Profile](https://experienceleague.adobe.com/fr/docs/experience-platform/profile/home){target="_blank"}, vous devez avoir accès à [Adobe Real-Time Customer Data Platform B2B edition](https://experienceleague.adobe.com/fr/docs/experience-platform/rtcdp/intro/rtcdpb2b-intro/b2b-overview){target="_blank"}.
+>- Pour que vos schémas B2B soient qualifiés dans le [profil client en temps réel](https://experienceleague.adobe.com/fr/docs/experience-platform/profile/home){target="_blank"}, vous devez avoir accès à [Adobe Real-Time Customer Data Platform B2B edition](https://experienceleague.adobe.com/fr/docs/experience-platform/rtcdp/intro/rtcdpb2b-intro/b2b-overview){target="_blank"}.
 >
 >- Vos entités B2B Experience Platform doivent utiliser les relations standard décrites dans le guide [&#x200B; Espaces de noms et schémas B2B &#x200B;](https://experienceleague.adobe.com/fr/docs/experience-platform/rtcdp/schemas/b2b){target="_blank"}.
 
@@ -79,7 +79,7 @@ Avec une Developer Console et une configuration [!DNL Postman] d’Experience Pl
 
 ### Exécution des scripts
 
-Une fois les valeurs d’environnement en place, utilisez l’interface [!DNL Postman] pour exécuter le script de création des espaces de noms et des schémas. Sélectionnez le dossier racine de l’utilitaire de génération automatique, puis sélectionnez **[!DNL Run]** dans l’en-tête supérieur.
+Une fois les valeurs d’environnement en place, utilisez l’interface [!DNL Postman] pour exécuter le script de création des espaces de noms et des schémas. Select le dossier racine de l’utilitaire de génération automatique, puis sélectionnez **[!DNL Run]** dans l’en-tête supérieur.
 
 ![Dossier racine du générateur d’espaces de noms et de schémas dans l’interface utilisateur de Postman](./assets/namespaces-schemas-postman-root-folder.png){width="500" zoomable="yes"}
 
