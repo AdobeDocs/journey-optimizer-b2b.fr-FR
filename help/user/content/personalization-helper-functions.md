@@ -154,7 +154,7 @@ Utilisez des fonctions arithmétiques pour effectuer des calculs de base sur des
 
 ### ajouter {#add}
 
-Utilisez la fonction `+` (addition) pour trouver la somme de deux expressions d&#39;argument.
+Utilisez la fonction `+` (ajout) pour trouver la somme de deux expressions d&#39;argument.
 
 +++Syntaxe
 
@@ -278,7 +278,7 @@ Renvoie 3.
 
 ### countWithNull {#count-with-null}
 
-Utilisez la fonction `countWithNull` pour compter tous les éléments d’une liste, y compris les valeurs nulles.
+Utilisez la fonction `countWithNull` pour compter tous les éléments d&#39;une liste, y compris les valeurs nulles.
 
 +++Syntaxe
 
@@ -384,7 +384,7 @@ L’opération suivante renvoie les cinq premières commandes au prix le plus ba
 
 ### in {#in}
 
-Utilisez la fonction `in` pour déterminer si un élément est un membre d&#39;un tableau ou d&#39;une liste.
+Utilisez la fonction `in` pour déterminer si un élément est membre d&#39;un tableau ou d&#39;une liste.
 
 +++Syntaxe
 
@@ -945,7 +945,7 @@ La fonction `extractSeconds` extrait le composant des secondes d’un horodatage
 
 ### formatDate {#format-date}
 
-Utilisez la fonction `formatDate` pour formater une valeur de date et d’heure. Le format doit être un modèle de `DateTimeFormat` Java valide.
+Utilisez la fonction `formatDate` pour formater une valeur de date et d’heure. Le format doit être un modèle `DateTimeFormat` Java valide.
 
 +++Syntaxe
 
@@ -986,7 +986,7 @@ Certaines lettres motifs peuvent ressembler à d’autres, mais représentent de
 
 #### Formater la date avec la prise en charge des paramètres régionaux {#format-date-locale}
 
-Vous pouvez utiliser la fonction `formatDate` pour formater une valeur d’heure et de date au format de la langue correspondante, par exemple pour un paramètre régional souhaité. Le format doit être un modèle de `DateTimeFormat` Java valide.
+Vous pouvez utiliser la fonction `formatDate` pour formater une valeur d’heure et de date au format de la langue correspondante, par exemple pour un paramètre régional souhaité. Le format doit être un modèle `DateTimeFormat` Java valide.
 
 +++Syntaxe
 
@@ -1000,9 +1000,9 @@ Lorsque la première chaîne correspond à l’attribut date, la deuxième valeu
 >
 > Si un modèle de date n’est pas valide, la date revient au format ISO standard.
 >
-> Vous pouvez utiliser des fonctions de formatage des dates Java comme résumé dans la documentation [&#128279;](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html).
+> Vous pouvez utiliser des fonctions de formatage des dates Java comme résumé dans la [documentation Oracle](https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html).
 >
-> Vous pouvez utiliser la mise en forme et des paramètres régionaux valides comme indiqué dans la documentation [&#128279;](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html) et [Paramètres régionaux pris en charge](https://www.oracle.com/java/technologies/javase/jdk11-suported-locales.html).
+> Vous pouvez utiliser la mise en forme et des paramètres régionaux valides comme indiqué dans la [documentation d’Oracle](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html) et les [paramètres régionaux pris en charge](https://www.oracle.com/java/technologies/javase/jdk11-suported-locales.html).
 
 **Exemple**
 
@@ -1084,7 +1084,7 @@ La fonction `diffInMonths` renvoie la différence entre deux dates en nombre de 
 
 ### setDays {#set-days}
 
-Utilisez la fonction `setDays` pour définir le jour du mois pour la date et l’heure données.
+Utilisez la fonction `setDays` pour définir le jour du mois pour la date-heure donnée.
 
 +++Syntaxe
 
@@ -1167,7 +1167,7 @@ The following operation gets all the values for the map `identityMap`.
 
 ### truncateToStartOfDay {#truncate-day}
 
-Utilisez la fonction `truncateToStartOfDay` pour modifier une date-heure donnée en la définissant sur le début de la journée avec une heure à 00:00.
+Utilisez la fonction `truncateToStartOfDay` pour modifier une date-heure donnée en la définissant sur le début de la journée à 00:00.
 
 +++Syntaxe
 
@@ -1218,7 +1218,7 @@ La fonction `truncateToStartOfWeek` modifie une date-heure donnée en la défini
 
 ### truncateToStartOfYear {#truncate-year}
 
-Utilisez la fonction `truncateToStartOfYear` pour modifier une date-heure donnée en la tronquant au premier jour de l’année (1er janvier) à 00:00.
+Utilisez la fonction `truncateToStartOfYear` pour modifier une date-heure donnée en la tronquant au premier jour de l&#39;année (1er janvier) à 00:00.
 
 +++Syntaxe
 
@@ -1439,7 +1439,7 @@ L&#39;opération suivante définit les personnes nées avant 2000.
 
 ### inférieur ou égal à{#lessthanorequal}
 
-Utilisez la fonction de comparaison `<=` (inférieur ou égal à) pour vérifier si la première valeur est inférieure ou égale à la seconde.
+Utilisez la fonction de comparaison `<=` (inférieure ou égale à) pour vérifier si la première valeur est inférieure ou égale à la seconde.
 
 +++Syntaxe
 
@@ -1584,9 +1584,9 @@ Some edu specific content
 
 Utilisez l&#39;assistant `each` pour effectuer une itération sur un tableau.
 
-La structure d’assistance est `{{#each ArrayName}}` YourContent `{{/each}}`
+La structure d&#39;assistance est `{{#each ArrayName}}` YourContent `{{/each}}`
 
-Vous pouvez utiliser le mot-clé `this` à l’intérieur du bloc pour faire référence aux éléments individuels du tableau. Utilisez `{{@index}}` pour effectuer le rendu de l’index de l’élément du tableau .
+Vous pouvez utiliser le mot-clé `this` à l’intérieur du bloc pour faire référence aux éléments individuels du tableau. Utilisez `{{@index}}` pour effectuer le rendu de l’index de l’élément du tableau.
 
 +++Syntaxe
 
@@ -1632,7 +1632,7 @@ L&#39;helper `with` est utile pour définir également une variable de raccourci
 
 **Exemple**
 
-Utilisez `with` pour créer des alias entre les noms de variables longs et les noms plus courts :
+Utilisez `with` pour créer un alias entre les noms de variables longs et les noms plus courts :
 
 ```sql
 {{#with profile.person.name as |name|}}
@@ -1675,7 +1675,7 @@ L&#39;exemple suivant permet de calculer la somme totale des prix des produits d
 >
 >Cette fonctionnalité est en disponibilité limitée. Contactez votre représentant Adobe pour obtenir l’accès.
 
-Utilisez le `executionMetadata` pour capturer et stocker dynamiquement des paires clé-valeur personnalisées dans le contexte d’exécution du message.
+Utilisez `executionMetadata` pour capturer et stocker dynamiquement des paires clé-valeur personnalisées dans le contexte d’exécution du message.
 
 Cette fonction vous permet d’ajouter des informations contextuelles à toute action native de vos campagnes ou parcours. Utilisez-les pour exporter des données contextuelles de diffusion en temps réel vers des systèmes externes à diverses fins, telles que le suivi, l’analyse, la personnalisation et le traitement en aval.
 
@@ -1683,7 +1683,7 @@ Cette fonction vous permet d’ajouter des informations contextuelles à toute a
 >
 >Les actions personnalisées ne prennent pas en charge la fonction `executionMetadata`.
 
-Vous pouvez, par exemple, utiliser l’assistant `executionMetadata` pour ajouter un identifiant spécifique à chaque diffusion envoyée à chaque profil. Ces informations sont générées lors de l’exécution et les métadonnées d’exécution enrichies peuvent ensuite être exportées pour la réconciliation en aval avec une plateforme de création de rapports externe.
+Par exemple, vous pouvez utiliser l&#39;assistant `executionMetadata` pour ajouter un identifiant spécifique à chaque diffusion envoyée à chaque profil. Ces informations sont générées lors de l’exécution et les métadonnées d’exécution enrichies peuvent ensuite être exportées pour la réconciliation en aval avec une plateforme de création de rapports externe.
 
 +++Syntaxe
 
@@ -1701,7 +1701,7 @@ Sélectionnez n’importe quel élément du contenu de votre canal dans une camp
 >
 >La fonction `executionMetadata` n’est pas visible lorsque le contenu lui-même est affiché.
 
-Au moment de l’exécution, la valeur des métadonnées est ajoutée au **[!UICONTROL jeu de données d’événement de retour de message]** existant avec le schéma suivant :
+Au moment de l’exécution, la valeur de métadonnées est ajoutée au **[!UICONTROL jeu de données d’événement de retour de message]** existant avec l’ajout du schéma suivant :
 
 ```
 "_experience": {
@@ -1742,7 +1742,7 @@ Utilisez les fonctions de mappage dans la personnalisation pour faciliter l&#39;
 
 ### get {#get}
 
-Utilisez la fonction `get` pour récupérer la valeur d’un mappage pour une clé donnée.
+Utilisez la fonction `get` pour récupérer la valeur d&#39;un mappage pour une clé donnée.
 
 +++Syntaxe
 
@@ -1762,7 +1762,7 @@ L&#39;opération suivante renvoie la valeur de la carte d&#39;identité pour la 
 
 ### keys {#keys}
 
-Utilisez la fonction `keys` pour récupérer toutes les clés d&#39;une carte donnée.
+Utilisez la fonction `keys` pour récupérer toutes les clés d&#39;un mappage donné.
 
 +++Syntaxe
 
@@ -1792,7 +1792,7 @@ La fonction `values` est utilisée pour récupérer toutes les valeurs d&#39;une
 
 **Exemple**
 
-L’opération suivante récupère toutes les valeurs du `identityMap` de mappage.
+L&#39;opération suivante récupère toutes les valeurs pour le mappage `identityMap`.
 
 ```sql
 {%= values(identityMap) %}
@@ -1828,7 +1828,7 @@ Elle accepte un nombre et une chaîne représentant les paramètres régionaux e
 {%= formatNumber(number/double,string) %}: string
 ```
 
-Vous pouvez utiliser la mise en forme et des paramètres régionaux valides comme indiqué dans la documentation d’[&#128279;](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html) et [Paramètres régionaux pris en charge](https://www.oracle.com/java/technologies/javase/jdk11-suported-locales.html){_blank}
+Vous pouvez utiliser la mise en forme et des paramètres régionaux valides comme indiqué dans la [documentation d’Oracle](https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html) et les [Paramètres régionaux pris en charge](https://www.oracle.com/java/technologies/javase/jdk11-suported-locales.html){_blank}
 
 **Exemple**
 
@@ -2086,13 +2086,13 @@ Utilisez la fonction `contains` pour déterminer si une chaîne contient une sou
 
 **Exemples**
 
-* La fonction suivante vérifie si le prénom du profil contient la lettre A (en majuscule ou en minuscule). Si c’est le cas, le profil renvoie `true`. Si ce n’est pas le cas, il renvoie `false`.
+* La fonction suivante vérifie si le prénom du profil contient la lettre A (en majuscule ou en minuscule). Si le profil le fait, il renvoie `true`. Dans le cas contraire, il renvoie `false`.
 
   ```sql
   {%= contains(profile.person.name.firstName, "A", false) %}
   ```
 
-* La requête suivante détermine si l’adresse e-mail de la personne contient la chaîne `2010@gm` en respectant la casse.
+* La requête suivante détermine si l&#39;adresse e-mail de la personne contient la chaîne `2010@gm` en respectant la casse.
 
   ```sql
   {%= contains(profile.person.emailAddress,"2010@gm") %}
@@ -2118,7 +2118,7 @@ Utilisez la fonction `doesNotContain` pour déterminer si une chaîne ne contien
 
 **Exemple**
 
-La requête suivante détermine si l’adresse e-mail de la personne ne contient pas la chaîne `2010@gm` en respectant la casse.
+La requête suivante détermine si l&#39;adresse e-mail de la personne ne contient pas la chaîne `2010@gm` en respectant la casse.
 
 ```sql
 {%= doesNotContain(profile.person.emailAddress,"2010@gm")%}
@@ -2144,7 +2144,7 @@ Utilisez la fonction `doesNotEndWith` pour déterminer si une chaîne ne se term
 
 **Exemple**
 
-La requête suivante détermine si l’adresse e-mail de la personne ne se termine pas par `.com` en respectant la casse.
+La requête suivante détermine si l&#39;adresse e-mail de la personne ne se termine pas par `.com` en respectant la casse.
 
 ```sql
 doesNotEndWith(person.emailAddress,".com")
@@ -2208,7 +2208,7 @@ Utilisez la fonction `endsWith` pour déterminer si une chaîne se termine par u
 
 **Exemple**
 
-La requête suivante détermine si l’adresse e-mail de la personne se termine par `.com` en respectant la casse.
+La requête suivante détermine si l&#39;adresse e-mail de la personne se termine par `.com` en respectant la casse.
 
 ```sql
 {%= endsWith(person.emailAddress,".com") %}
@@ -2218,7 +2218,7 @@ La requête suivante détermine si l’adresse e-mail de la personne se termine 
 
 ### est égal à {#equals}
 
-Utilisez la fonction `equals` pour déterminer si une chaîne est égale à la chaîne spécifiée, en respectant la casse.
+Utilisez la fonction `equals` pour déterminer si une chaîne est égale à la chaîne spécifiée, avec respect de la casse.
 
 +++Syntaxe
 
@@ -2288,7 +2288,7 @@ La requête suivante extrait le domaine de l&#39;adresse e-mail personnelle.
 
 ### formatCurrency {#format-currency}
 
-Utilisez la fonction `formatCurrency` pour convertir n’importe quel nombre en sa représentation monétaire sensible à la langue correspondante en fonction du paramètre régional transmis sous forme de chaîne dans le deuxième argument.
+Utilisez la fonction `formatCurrency` pour convertir n’importe quel nombre en sa représentation monétaire sensible à la langue correspondante en fonction des paramètres régionaux transmis sous forme de chaîne dans le deuxième argument.
 
 +++Syntaxe
 
@@ -2308,7 +2308,7 @@ Cette requête renvoie 56.00 £.
 
 ### getUrlHost {#get-url-host}
 
-Utilisez la fonction `getUrlHost` pour récupérer le nom d’hôte d’une URL.
+Utilisez la fonction `getUrlHost` pour récupérer le nom d&#39;hôte d&#39;une URL.
 
 +++Syntaxe
 
@@ -2328,7 +2328,7 @@ Renvoie « www.myurl.com »
 
 ### getUrlPath {#get-url-path}
 
-Utilisez la fonction `getUrlPath` pour récupérer le chemin d’accès d’après le nom de domaine d’une URL.
+Utilisez la fonction `getUrlPath` pour récupérer le chemin d&#39;accès d&#39;après le nom de domaine d&#39;une URL.
 
 +++Syntaxe
 
@@ -2348,7 +2348,7 @@ Renvoie « /contact.html »
 
 ### getUrlProtocol {#get-url-protocol}
 
-Utilisez la fonction `getUrlProtocol` pour récupérer le protocole d’une URL.
+Utilisez la fonction `getUrlProtocol` pour récupérer le protocole d&#39;une URL.
 
 +++Syntaxe
 
@@ -2413,7 +2413,7 @@ La fonction suivante renvoie « vrai » si le numéro de téléphone mobile du
 
 ### isNotEmpty {#is-not-empty}
 
-Utilisez la fonction `isNotEmpty` pour déterminer si une chaîne n’est pas vide.
+Utilisez la fonction `isNotEmpty` pour déterminer si une chaîne n&#39;est pas vide.
 
 +++Syntaxe
 
@@ -2458,7 +2458,7 @@ Renvoie 7.
 
 ### leftTrim {#leftTrim}
 
-Utilisez la fonction `leftTrim` pour supprimer les espaces blancs au début d’une chaîne.
+Utilisez la fonction `leftTrim` pour supprimer les espaces blancs au début d&#39;une chaîne.
 
 +++Syntaxe
 
@@ -2490,7 +2490,7 @@ La fonction suivante renvoie la longueur du nom de ville du profil.
 
 ### like {#like}
 
-Utilisez la fonction `like` pour déterminer si une chaîne correspond à un modèle donné.
+Utilisez la fonction `like` pour déterminer si une chaîne correspond à un modèle spécifié.
 
 +++Syntaxe
 
@@ -2505,7 +2505,7 @@ Utilisez la fonction `like` pour déterminer si une chaîne correspond à un mod
 
 **Exemple**
 
-La requête suivante récupère toutes les villes où vivent les profils contenant les `es` du modèle.
+La requête suivante récupère toutes les villes où vivent les profils contenant le modèle `es`.
 
 ```sql
 {%= like(profile.homeAddress.city, "%es%")%}
@@ -2535,7 +2535,7 @@ Cette fonction convertit le prénom du profil en minuscules.
 
 ### matches {#matches}
 
-Utilisez la fonction `matches` pour déterminer si une chaîne correspond à une expression régulière spécifique. Pour plus d’informations sur les modèles correspondants dans les expressions régulières, consultez [documentation d’Oracle](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).
+Utilisez la fonction `matches` pour déterminer si une chaîne correspond à une expression régulière spécifique. Pour plus d’informations sur les modèles correspondants dans les expressions régulières, consultez la [documentation d’Oracle](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).
 
 +++Syntaxe
 
@@ -2545,7 +2545,7 @@ Utilisez la fonction `matches` pour déterminer si une chaîne correspond à une
 
 **Exemple**
 
-La requête suivante détermine si le nom de la personne commence par `John` sans respect de la casse.
+La requête suivante détermine si le nom de la personne commence par `John` en respectant la casse.
 
 ```sql
 {%= matches(person.name.,"(?i)^John") %}
@@ -2555,7 +2555,7 @@ La requête suivante détermine si le nom de la personne commence par `John` san
 
 ### mask {#mask}
 
-Utilisez la fonction `mask` pour remplacer une partie d’une chaîne par des caractères « X ».
+Utilisez la fonction `mask` pour remplacer une partie d&#39;une chaîne par des caractères « X ».
 
 +++Syntaxe
 
@@ -2597,7 +2597,7 @@ Renvoie « 5eb63bbe01eeed093cb22bb8f5acdc3 »
 
 ### notEqualTo {#notEqualTo}
 
-Utilisez la fonction `notEqualTo` pour déterminer si une chaîne n’est pas égale à la chaîne spécifiée.
+Utilisez la fonction `notEqualTo` pour déterminer si une chaîne n&#39;est pas égale à la chaîne spécifiée.
 
 +++Syntaxe
 
@@ -2612,7 +2612,7 @@ Utilisez la fonction `notEqualTo` pour déterminer si une chaîne n’est pas é
 
 **Exemple**
 
-La requête suivante détermine si le nom de la personne n’est pas `John` en respectant la casse.
+La requête suivante détermine si le nom de la personne n&#39;est pas `John` en respectant la casse.
 
 ```sql
 {%= notEqualTo(profile.person.name,"John") %}
@@ -2622,7 +2622,7 @@ La requête suivante détermine si le nom de la personne n’est pas `John` en r
 
 ### notEqualWithIgnoreCase {#not-equal-with-ignore-case}
 
-Utilisez la fonction `notEqualWithIgnoreCase` pour comparer deux chaînes qui ne respectent pas la casse.
+Utilisez la fonction `notEqualWithIgnoreCase` pour comparer deux chaînes en ignorant la casse.
 
 +++Syntaxe
 
@@ -2637,7 +2637,7 @@ Utilisez la fonction `notEqualWithIgnoreCase` pour comparer deux chaînes qui ne
 
 **Exemple**
 
-La requête suivante détermine si le nom de la personne n’est pas `john`, sans respect de la casse.
+La requête suivante détermine si le nom de la personne n&#39;est pas `john`, sans respect de la casse.
 
 ```sql
 {%= notEqualTo(profile.person.name,"john") %}
@@ -2699,7 +2699,7 @@ Renvoie `Hello Mark, here is your monthly newsletter!`
 
 ### replaceAll {#replaceAll}
 
-Utilisez la fonction `replaceAll` pour remplacer toutes les sous-chaînes d’un texte correspondant à l’expression RegEx par la chaîne de remplacement littérale spécifiée. Les expressions régulières (RegEx) ont une gestion spéciale des `\` et des `+`, et toutes les expressions RegEx suivent la stratégie d’échappement PQL. Le remplacement s’effectue du début à la fin de la chaîne. Par exemple, le remplacement de `aa` par `b` dans la chaîne `aaa` entraîne une `ba` plutôt qu’une `ab`.
+Utilisez la fonction `replaceAll` pour remplacer toutes les sous-chaînes d’un texte correspondant à l’expression régulière par la chaîne de remplacement littérale spécifiée. Les expressions régulières (regex) ont une gestion spéciale de `\` et `+`, et toutes les expressions regex suivent la stratégie d’échappement PQL. Le remplacement s’effectue du début à la fin de la chaîne. Par exemple, le remplacement de `aa` par `b` dans la chaîne `aaa` entraîne l’affichage de `ba` au lieu de `ab`.
 
 +++Syntaxe
 
@@ -2762,7 +2762,7 @@ Utilisez la fonction `split` pour fractionner une chaîne selon un caractère do
 
 ### startsWith {#startsWith}
 
-Utilisez la fonction `startsWith` pour déterminer si une chaîne commence par une sous-chaîne donnée.
+Utilisez la fonction `startsWith` pour déterminer si une chaîne commence par une sous-chaîne spécifiée.
 
 +++Syntaxe
 
@@ -2862,7 +2862,7 @@ Si la personne vit dans Washington high street, cette fonction renvoie `Washingt
 
 ### toBool {#to-bool}
 
-Utilisez la fonction `toBool` pour convertir une valeur d’argument en valeur booléenne, selon son type.
+Utilisez la fonction `toBool` pour convertir une valeur d’argument en valeur booléenne, en fonction de son type.
 
 +++Syntaxe
 
@@ -2942,7 +2942,7 @@ Utilisez la fonction `urlDecode` pour décoder une chaîne codée en URL.
 
 ### urlEncode {#url-encode}
 
-Utilisez la fonction `urlEncode` pour coder une chaîne en tant qu’URL.
+Utilisez la fonction `urlEncode` pour coder une chaîne en tant qu&#39;URL.
 
 +++Syntaxe
 
