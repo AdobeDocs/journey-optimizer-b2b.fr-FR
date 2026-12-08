@@ -327,7 +327,7 @@ Pour chaque intérêt de solution existant auquel vous souhaitez associer le mod
 
 ### Mettre à jour l&#39;action du compte d&#39;étape du groupe d&#39;achats
 
-À l’aide d’un nœud d’action de compte [](../journeys/action-nodes.md#add-an-account-based-action), vous pouvez mettre à jour l’étape du groupe d’achat. La définition de ce nœud implique la sélection de la solution qui vous intéresse et la définition de la nouvelle étape pour le groupe d&#39;achat.
+À l’aide d’un nœud d’action de compte [&#128279;](../journeys/action-nodes.md#add-an-account-based-action), vous pouvez mettre à jour l’étape du groupe d’achat. La définition de ce nœud implique la sélection de la solution qui vous intéresse et la définition de la nouvelle étape pour le groupe d&#39;achat.
 
 >[!NOTE]
 >
