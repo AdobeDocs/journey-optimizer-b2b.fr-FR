@@ -146,7 +146,7 @@ Créez un jeu de données pour le profil individuel et un autre pour le compte d
 
 1. Choisissez les champs du jeu de données sélectionné.
 
-   ![ Boîte de dialogue permettant de sélectionner des champs pouvant être mis à jour à partir des jeux de données dans la configuration de schéma XDM](./assets/xdm-select-updateable.png){width="450" zoomable="yes"}
+   ![&#x200B; Boîte de dialogue permettant de sélectionner des champs pouvant être mis à jour à partir des jeux de données dans la configuration de schéma XDM](./assets/xdm-select-updateable.png){width="450" zoomable="yes"}
 
 1. Cliquez sur **[!UICONTROL Enregistrer]** pour appliquer vos modifications.
 
@@ -170,7 +170,7 @@ Vous pouvez créer des schémas relationnels à l’aide de l’éditeur de sch�
 
 **Exigences de schéma**
 
-Lors de la création d&#39;un schéma à utiliser avec  [!DNL Journey Optimizer B2B Edition]](https://experienceleague.adobe.com/fr/docs/platform-learn/tutorials/schemas/create-schemas-for-b2b-data), les valeurs de configuration suivantes sont requises :[
+Lors de la création d&#39;un schéma à utiliser avec  [!DNL Journey Optimizer B2B Edition]&#x200B;[&#128279;](https://experienceleague.adobe.com/fr/docs/platform-learn/tutorials/schemas/create-schemas-for-b2b-data), les valeurs de configuration suivantes sont requises :
 
 * Comportement : enregistrement
 * Segmentation : activée
@@ -201,7 +201,7 @@ Pour sélectionner des champs de schéma relationnel à utiliser dans [!DNL Jour
 
    Vous ne pouvez définir l’espace de noms qu’une seule fois et ne pouvez pas inverser cette action.
 
-   ![Espace de noms par défaut dans la boîte de dialogue Créer un espace de noms ](./assets/xdm-classes-relational-create-namespace.png){width="400" zoomable="yes"}
+   ![Espace de noms par défaut dans la boîte de dialogue Créer un espace de noms &#x200B;](./assets/xdm-classes-relational-create-namespace.png){width="400" zoomable="yes"}
 
 1. Examinez les champs du schéma relationnel.
 
