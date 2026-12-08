@@ -30,20 +30,18 @@ topic_v2:
     internal-label: Administration
 autotag-review: 2026-03-27T22:30:01.860Z
 TQID: https://experienceleague.adobe.com/csxH8-xWFB4SJT7s5Omra8tNnz4VsiJuNr3Ujzt-YC4
-source-git-commit: d7237ad4dfb17b8177315d942bb273422153ce23
+source-git-commit: d2a9548d3dd6c9b5e7b372399585d9586afe2091
 workflow-type: tm+mt
-source-wordcount: 1140
-ht-degree: 70%
-
+source-wordcount: '1327'
+ht-degree: 61%
 ---
-
 # Gestion des champs XDM
 
 Les champs de modèle de données d’expérience (XDM) sont des éléments de schéma qui fournissent des données à l’application [!DNL Journey Optimizer B2B Edition]. Utilisez les champs XDM comme filtres et contraintes dans les nœuds de parcours, les groupes d’achat et pour les fonctionnalités de contenu, telles que la personnalisation des e-mails et le contenu conditionnel.
 
 Les schémas définissent des champs en fonction de profils XDM standard. Les configurations XDM standard incluent le profil individuel, le compte professionnel et l’événement d’expérience. Les schémas relationnels définissent également des champs qui vous permettent de modéliser des données structurées de la même manière que les bases de données relationnelles traditionnelles.
 
-Les schémas de Adobe Experience Platform (AEP) contiennent généralement de nombreux champs dans des hiérarchies complexes. La traversée des arborescences de schéma XDM prend du temps. La gestion des champs XDM rationalise la sélection des champs en affichant uniquement les champs pertinents pour vos parcours, vos groupes d’achats et votre personnalisation.  Les administrateurs et administratrices autorisent l’utilisation de ces champs dans Journey Optimizer B2B edition, y compris ceux qui sont en lecture seule ou modifiables.
+Les schémas d’Adobe Experience Platform (AEP) contiennent généralement de nombreux champs organisés en hiérarchies complexes. La traversée des arborescences de schéma XDM prend du temps. La gestion des champs XDM rationalise la sélection des champs en affichant uniquement les champs pertinents pour vos parcours, vos groupes d’achats et votre personnalisation.  Les responsables de l’administration activent ces champs pour une utilisation dans Journey Optimizer B2B Edition, en spécifiant lesquels sont en lecture seule ou modifiables.
 
 Les administrateurs qui comprennent XDM et collaborent avec les ingénieurs de données ou les parties prenantes de la modélisation des données de la plateforme de données client (CDP) B2B utilisent les étapes suivantes pour configurer les champs XDM pour [!DNL Journey Optimizer B2B Edition].
 
@@ -57,17 +55,37 @@ Les administrateurs qui comprennent XDM et collaborent avec les ingénieurs de d
 
    * Utilisez l’onglet **[!UICONTROL Événements]** pour [sélectionner des événements d’expérience AEP spécifiques et leurs champs associés](./configure-aep-events.md) à utiliser pour les nœuds d’événement de parcours.
 
+## Types et limites de champs pris en charge {#field-types-limits}
+
+[!DNL Journey Optimizer B2B Edition] mappe chaque champ XDM sélectionné à un type de champ compatible. Le type de cible peut avoir une limite plus stricte que le schéma XDM. Par exemple, un champ de chaîne XDM n’a pas de limite de longueur par défaut, mais [!DNL Journey Optimizer B2B Edition] limite les valeurs de chaîne à 255 ou 2 000 caractères.
+
+Le tableau suivant répertorie les types XDM pris en charge et les limites qui s’appliquent à leurs valeurs :
+
+| Type XDM | Type de Journey Optimizer B2B Edition | Limite |
+| --- | --- | --- |
+| Chaîne | Chaîne | 255 caractères pour [les champs XDM par défaut](./field-mapping.md). 2 000 caractères pour les autres champs gérés. |
+| Nombre (double) | Flottante | Les valeurs décimales peuvent être arrondies. |
+| Entier, long, court, octet | Nombre entier | -2 147 483 648 à 2 147 483 647 |
+| Booléen | Booléen | `true` ou `false`. |
+| Date | Date | Année 1000 à 9999 |
+| DateTime | DateTime | Année 1000 à 9999 |
+
+Les types d’objet, de mappage et de tableau ne sont pas pris en charge. Les champs d’énumération utilisent la limite de leur type sous-jacent. Par exemple, un champ d’énumération de chaîne utilise la limite de chaîne.
+
+Pour les attributs de chaîne personnalisés d’une personne, les valeurs de plus de 2 000 caractères sont tronquées. La synchronisation des comptes et des opportunités rejette les valeurs hors limite avec l’erreur 610.
+
 ## Sélections de champs
 
 >[!IMPORTANT]
 >
 >Vous pouvez mettre à jour votre sélection de champs à tout moment en sélectionnant de nouveaux champs ou en désélectionnant les champs dont vous n’avez plus besoin. Lorsque vous publiez un parcours à l’aide de ce schéma, vous verrouillez la structure du schéma. La suppression ou le changement de nom du schéma, l’ajout de nouveaux champs ou la modification des types de champs n’est pas pris en charge et peut entraîner des échecs de parcours.
 
-Appliquez les instructions suivantes pour effectuer des sélections de champs :
+Suivez les consignes suivantes pour sélectionner des champs :
 
+* Select uniquement les champs avec [types de champs pris en charge](#field-types-limits) et assurez-vous que leurs valeurs restent dans les limites de chaque type.
 * Vous ne pouvez ajouter de nouveaux champs qu’après l’utilisation d’un schéma dans un parcours.
 * La suppression, le changement de nom ou la modification de types de champ peut entraîner des problèmes de fonctionnalité de parcours. Faites preuve de prudence lors de la manipulation des schémas.
-* Ne renommez pas et ne supprimez pas les schémas, et ne modifiez pas les clés des schémas relationnels.
+* Ne renommez pas les schémas, ne les supprimez pas et ne modifiez pas les clés des schémas relationnels.
 
 ### Schémas standard
 
@@ -78,12 +96,12 @@ Dans l’onglet _[!UICONTROL Standard]_, vous pouvez modifier _Champs gérés_ e
 
 ![Onglet Classes standard affichant la configuration XDM](./assets/xdm-standard.png){width="600" zoomable="yes"}
 
-La liste comprend deux classes :
+La liste comprend deux classes :
 
 * **[!UICONTROL XDM Individual Profile]**
 * **[!UICONTROL Compte professionnel XDM]**
 
-Les informations de classe affichées incluent :
+Les informations de classe affichées comprennent :
 
 * Nombre de champs gérés
 * Nombre de champs modifiables
@@ -101,7 +119,7 @@ Pour sélectionner des champs dans le schéma d’union, cliquez sur le nom de l
 
 Lorsque vous choisissez **[!UICONTROL Champs gérés]**, la boîte de dialogue _Sélectionner les champs_ répertorie tous les champs configurables.
 
-1. Sélectionnez jusqu’à 100 champs pour chaque schéma XDM.
+1. Select jusqu’à 100 champs pour chaque schéma XDM.
 
    Utilisez le champ _[!UICONTROL Rechercher]_ pour filtrer la liste affichée par nom. Utilisez le curseur **[!UICONTROL Afficher uniquement les champs sélectionnés]** pour passer en revue les sélections actuelles.
 
@@ -111,7 +129,7 @@ Lorsque vous choisissez **[!UICONTROL Champs gérés]**, la boîte de dialogue _
 
 #### Champs modifiables
 
-Pour choisir les champs qui sont modifiés par les actions de parcours **[!UICONTROL Mettre à jour le profil de compte]** ou **[!UICONTROL Mettre à jour le profil de personne]**, définissez les champs pouvant être mis à jour.
+Pour choisir les champs qui sont modifiés par les actions de parcours **[!UICONTROL Mettre à jour le profil du compte]** ou **[!UICONTROL Mettre à jour le profil de la personne]**, définissez les champs pouvant être mis à jour.
 
 Avant de configurer des champs pouvant être mis à jour, ils doivent résider dans un jeu de données personnalisé. Pour une présentation du workflow du jeu de données personnalisé, voir [Création de jeux de données et ingestion de données](https://experienceleague.adobe.com/fr/docs/journey-optimizer-learn/tutorials/data-management/create-datasets-and-ingest-data#){target="_blank"} et utiliser l’option **[!UICONTROL Création d’un jeu de données à partir d’un schéma]**. Ce jeu de données est utilisé pour isoler les champs modifiables. Tous les champs pouvant être mis à jour doivent se trouver dans ce jeu de données.
 
@@ -119,10 +137,10 @@ Avant de configurer des champs pouvant être mis à jour, ils doivent résider d
 >
 >Mécanismes de sécurisation pour les champs pouvant être mis à jour :
 >
->* Schémas - Le schéma doit utiliser l’identité principale de personne B2B (`b2b.personKey.sourceKey`). Dans la classe XDM Individual Profile, tous les champs obligatoires du schéma doivent être définis par le système, par exemple `identityMap` ou `personID`.
->* Jeux de données - N’utilisez pas un jeu de données déjà utilisé à d’autres fins. Il est recommandé de créer des jeux de données dédiés spécifiquement pour stocker les champs pouvant être mis à jour. Utilisez un jeu de données distinct pour chaque schéma XDM.
+>* Schémas - Le schéma doit utiliser l’identité principale de la personne B2B (`b2b.personKey.sourceKey`). Dans la classe XDM Individual Profile, tous les champs obligatoires du schéma doivent être définis par le système, par exemple `identityMap` ou `personID`.
+>* Jeux de données - N’utilisez pas un jeu de données déjà utilisé à d’autres fins. Il est recommandé de créer des jeux de données dédiés spécifiquement au stockage des champs pouvant être mis à jour. Utilisez un jeu de données distinct pour chaque schéma XDM.
 
-Créez un jeu de données pour Profil individuel et un autre pour Compte professionnel. Sélectionnez chaque nouveau jeu de données pendant le processus de configuration :
+Créez un jeu de données pour le profil individuel et un autre pour le compte d’entreprise. Sélectionnez chaque nouveau jeu de données pendant le processus de configuration :
 
 1. Pour **[!UICONTROL Jeux de données]**, sélectionnez la nouvelle source de données que vous avez créée.
 
@@ -140,7 +158,7 @@ Plusieurs fonctionnalités prennent en charge l’utilisation des schémas et ch
 
 * [Personnalisation du contenu](../content/personalization.md#custom-datasets)
 * [Prise de décision par parcours (chemins de partage)](../journeys/split-merge-paths-nodes.md#custom-data-filtering)
-* [Rôles de groupe d’achat](../buying-groups/buying-groups-role-templates.md#add-the-template-roles) (personne B2B uniquement)
+* [Rôles de groupe d’achat](../buying-groups/buying-groups-role-templates.md#add-the-template-roles) (Personne B2B uniquement)
 
 >[!NOTE]
 >
@@ -152,14 +170,14 @@ Vous pouvez créer des schémas relationnels à l’aide de l’éditeur de sch�
 
 **Exigences de schéma**
 
-Lors de la [création d’un schéma à utiliser avec [!DNL Journey Optimizer B2B Edition]](https://experienceleague.adobe.com/fr/docs/platform-learn/tutorials/schemas/create-schemas-for-b2b-data), les valeurs de configuration suivantes sont requises :
+Lors de la création d&#39;un schéma à utiliser avec  [!DNL Journey Optimizer B2B Edition]&#x200B;[&#128279;](https://experienceleague.adobe.com/fr/docs/platform-learn/tutorials/schemas/create-schemas-for-b2b-data), les valeurs de configuration suivantes sont requises :
 
 * Comportement : enregistrement
 * Segmentation : activée
 * Type de relation : plusieurs à un
 * Schéma de référence : compte B2B ou personne B2B
-* Champs obligatoires : clé de Principal, clé étrangère et descripteur de version
-* Jeu de données associé : défini et mappé au schéma
+* Champs obligatoires : clé primaire, clé étrangère et descripteur de version
+* Jeu de données associé : défini et mappé sur le schéma
 
 >[!ENDSHADEBOX]
 
@@ -185,13 +203,13 @@ Pour sélectionner des champs de schéma relationnel à utiliser dans [!DNL Jour
 
    ![Espace de noms par défaut dans la boîte de dialogue Créer un espace de noms &#x200B;](./assets/xdm-classes-relational-create-namespace.png){width="400" zoomable="yes"}
 
-1. Examinez les champs de schéma relationnel .
+1. Examinez les champs du schéma relationnel.
 
    Cliquez sur l’icône _Info_ ![Icône Info](../assets/do-not-localize/icon-info-light.svg) pour afficher les métadonnées du champ.
 
 1. Sélectionnez les champs à activer pour les parcours et la personnalisation.
 
-   La plateforme sélectionne automatiquement les champs obligatoires suivants :
+   La plateforme sélectionne automatiquement les champs obligatoires suivants :
 
    * Clé étrangère
    * Clé primaire

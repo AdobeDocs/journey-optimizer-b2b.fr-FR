@@ -1,6 +1,6 @@
 ---
 title: Champs XDM par défaut
-description: Passez en revue les champs d’attribut par défaut synchronisés entre Adobe Experience Platform et Journey Optimizer B2B edition.
+description: Vérifiez les champs d’attribut par défaut qui sont synchronisés entre Adobe Experience Platform et Journey Optimizer B2B Edition.
 feature: Data Management, Integrations
 role: User
 exl-id: 8c65fdec-e32d-4ba8-be7b-48522cc3dace
@@ -22,16 +22,14 @@ topic_v2:
     internal-label: Data management
 autotag-review: 2026-03-27T22:51:15.469Z
 TQID: https://experienceleague.adobe.com/7GJOfL-V3OmCfzdgBIMFSxxLgwpw2Yuk0iBbmModKqQ
-source-git-commit: 9baf03a1ddc1733385b0398ffadde8f548c431cc
+source-git-commit: 1d739148fbf05e510451628fe49892c016211d1b
 workflow-type: tm+mt
-source-wordcount: 1221
-ht-degree: 100%
-
+source-wordcount: '1242'
+ht-degree: 98%
 ---
-
 # Champs XDM par défaut
 
-Les données d’audience de compte sont stockées sous forme d’attributs dans les classes XDM Business Account et XDM Business Person. Les données sont régulièrement synchronisées entre Adobe Experience Platform et Journey Optimizer B2B edition. Les sections suivantes répertorient les jeux d’attributs par défaut.
+Les données d’audience des comptes sont stockées sous forme d’attributs dans les classes XDM Business Account et XDM Business Person. Les données sont synchronisées à intervalles réguliers entre Adobe Experience Platform et Journey Optimizer B2B Edition. Les sections suivantes répertorient les jeux d’attributs par défaut. Pour connaître les types de données et les limites de valeur qui s’appliquent à ces champs gérés et à d’autres, consultez [Types et limites de champs pris en charge](./xdm-field-management.md#field-types-limits).
 
 >[!TIP]
 >
@@ -39,7 +37,7 @@ Les données d’audience de compte sont stockées sous forme d’attributs dans
 
 >[!NOTE]
 >
->Les schémas Data Mirror et relationnels sont disponibles pour les détenteurs de licence des campagnes orchestrées Adobe Journey Optimizer. Ils sont également disponibles en tant que version limitée pour les utilisateurs de Customer Journey Analytics, selon votre licence et l’activation de la fonctionnalité. Contactez votre représentant Adobe pour obtenir l’accès. Les schémas relationnels sont également disponibles dans une version limitée de Adobe Journey Optimizer B2B edition.
+>Les schémas Data Mirror et relationnels sont disponibles pour les détenteurs de licence des campagnes orchestrées Adobe Journey Optimizer. Ils sont également disponibles en tant que version limitée pour les utilisateurs de Customer Journey Analytics, selon votre licence et l’activation de la fonctionnalité. Contactez votre représentant Adobe pour obtenir l’accès. Les schémas relationnels sont également disponibles en version limitée pour Adobe Journey Optimizer B2B Edition.
 
 ## Attributs de relation de la personne avec le compte professionnel XDM
 
@@ -47,14 +45,14 @@ Les données d’audience de compte sont stockées sous forme d’attributs dans
 | --- | --- | --- | --- | --- |
 | `personRoles` | Rôles de la personne | Rôle | Tableau de chaînes | Tableau des rôles associés à la personne sur le compte, par exemple `owner, accountant, designer`. |
 
-## Attributs de professionnel XDM
+## Attributs XDM Business Person
 
 >[!IMPORTANT]
 >
 >L’attribut d’adresse e-mail est obligatoire et doit être renseigné pour une fonctionnalité correcte. Par défaut, le système utilise `workEmail.Address`. Si vous envisagez d’utiliser un autre attribut, contactez l’assistance Adobe avant de publier des parcours afin d’assurer une configuration correcte.<br/>
 >
 >Assurez-vous que l’attribut d’e-mail n’est pas nul, car cela peut avoir une incidence sur la synchronisation des données et les processus en aval.
-><ul><li>Si l’attribut d’e-mail est nul dans Real-time CDP B2B et que la personne existe dans Journey Optimizer B2B edition, l’attribut dans est remplacé dans Journey Optimizer B2B edition par une valeur nulle lors de la synchronisation. Il est ensuite conservé dans Marketo Engage comme nul.<li>Si l’attribut d’e-mail est nul dans Real-time CDP B2B et que la personne n’existe pas dans Journey Optimizer B2B edition, l’enregistrement de la personne n’est pas synchronisé.<ul/>
+><ul><li>Si l’attribut d’e-mail est nul dans Real-time CDP B2B et que la personne existe dans Journey Optimizer B2B Edition, l’attribut est remplacé dans Journey Optimizer B2B Edition par une valeur nulle lors de la synchronisation. Il est ensuite conservé dans Marketo Engage comme nul.<li>Si l’attribut d’e-mail est nul dans Real-time CDP B2B et que la personne n’existe pas dans Journey Optimizer B2B Edition, l’enregistrement de la personne n’est pas synchronisé.<ul/>
 
 | [Propriété](https://github.com/adobe/xdm/blob/master/docs/reference/mixins/profile/b2b-person-details.schema.md){target="_blank"} | Nom d’affichage | Nom d’affichage B2B de Journey Optimizer | Type de données | Description |
 | --- | --- | --- | --- | --- |
@@ -69,40 +67,40 @@ Les données d’audience de compte sont stockées sous forme d’attributs dans
 | `person.birthDate` | Date de naissance (AAAA-MM-JJ) | Date de naissance | Chaîne | Date de naissance complète d’une personne. AAAA-MM-JJ |
 | `person.name.courtesyTitle` | Titre de courtoisie | Titre | Chaîne | Normalement, il s’agit de l’abréviation du titre, du titre honorifique ou de la qualification d’une personne. Le titre de courtoisie est utilisé devant le nom complet ou le nom de famille dans les textes d’ouverture. Par exemple, M., Mme ou Dr. |
 | `person.name.firstName` | Prénom | Prénom | Chaîne | Premier segment du nom dans l’ordre écrit le plus couramment accepté dans la langue du nom. Dans de nombreuses cultures, il s’agit du prénom ou du nom personnel préféré. Les propriétés firstName et lastName ont été introduites pour maintenir la compatibilité avec les systèmes existants qui modélisent les noms d’une manière simplifiée, non sémantique et non internationalisable. L’utilisation de `xdm:fullName` est toujours préférable. |
-| `person.name.lastName` | Nom | Nom | Chaîne | Dernier segment du nom dans l’ordre écrit le plus couramment accepté dans la langue du nom. Dans de nombreuses cultures, il s’agit du nom de famille, du nom de famille, du patronyme ou du nom matronymique hérités. Les propriétés firstName et lastName ont été introduites pour maintenir la compatibilité avec les systèmes existants qui modélisent les noms d’une manière simplifiée, non sémantique et non internationalisable. L’utilisation de `xdm:fullName` est toujours préférable. |
+| `person.name.lastName` | Nom | Nom | Chaîne | Dernier segment du nom dans l’ordre écrit le plus couramment accepté dans la langue du nom. Dans de nombreuses cultures, il s’agit du nom de famille hérité, du patronyme ou du matronyme. Les propriétés firstName et lastName ont été introduites pour maintenir la compatibilité avec les systèmes existants qui modélisent les noms d’une manière simplifiée, non sémantique et non internationalisable. L’utilisation de `xdm:fullName` est toujours préférable. |
 | `person.name.middleName` | Deuxième prénom | Deuxième prénom | Chaîne | Nom intermédiaire, nom alternatif ou noms supplémentaires présents entre le prénom et le nom. |
 | `workAddress.city ` | Ville | Ville | Chaîne | Nom de la ville. |
 | `workAddress.country` | Pays | Pays | Chaîne | Nom du territoire administré par un gouvernement. À l’exception de `xdm:countryCode`, il s’agit d’un champ à structure libre pouvant contenir le nom du pays dans n’importe quelle langue. |
 | `workAddress.postalCode` | Code postal | Code postal | Chaîne | Code postal de l’emplacement. Les codes postaux ne sont pas disponibles pour tous les pays. Dans certains pays, il ne contient qu&#39;une partie du code postal. |
 | `workAddress.state` | État | État | Chaîne | Nom de l’état de l’adresse. Il s’agit d’un champ à structure libre. |
-| `workAddress.street1` | Rue 1 | Adresse | Chaîne | Informations au niveau de la rue du Principal, numéro de l’appartement, numéro de la rue et nom de la rue. |
+| `workAddress.street1` | Rue 1 | Adresse | Chaîne | Informations principales relatives à la rue : numéro d’appartement, numéro de rue et nom de rue. |
 | `workEmail.address` | Adresse | Adresse e-mail | Chaîne | **Champ obligatoire** <br/>Adresse technique, par exemple, `<name@domain.com>` telle que définie communément dans les normes RFC2822 et suivantes. |
 | `workEmail.status` | Statut | E-mail interrompu | Chaîne | Indication quant à la possibilité d’utiliser l’adresse e-mail. |
 | `workPhone.number` | Nombre | Numéro de téléphone | Chaîne | Numéro de téléphone professionnel. |
 
-## Attributs du compte professionnel XDM
+## Attributs XDM Business Account
 
 >[!IMPORTANT]
 >
->L’attribut `accountName` est obligatoire. S’il est vide pour un compte dans une audience de compte, ce compte n’est pas ingéré et est omis des parcours de compte et des groupes d’achat qui référencent l’audience.
+>L’attribut `accountName` est obligatoire. S’il n’est pas renseigné pour un compte dans une audience de comptes, ce compte n’est pas ingéré, et est exclu des parcours de compte et des groupes d’achat qui référencent l’audience.
 
 | [Propriété](https://github.com/adobe/xdm/blob/master/docs/reference/mixins/account/account-details.schema.md){target="_blank"} | Nom d’affichage | Nom d’affichage B2B de Journey Optimizer | Type de données | Description |
 | --- | --- | --- | --- | --- |
 | `accountBillingAddress.city` | Ville | Ville | Chaîne | Nom de la ville utilisé dans l’adresse de facturation. |
 | `accountBillingAddress.country` | Pays | Pays | Chaîne | Nom du territoire administré par le gouvernement utilisé dans l’adresse de facturation. À l’exception de `xdm:countryCode`, il s’agit d’un champ à structure libre pouvant contenir le nom du pays dans n’importe quelle langue. |
 | `accountBillingAddress.postalCode` | Code postal | Code postal de l’adresse | Chaîne | Code postal de l’emplacement de l’adresse de facturation. Les codes postaux ne sont pas disponibles pour tous les pays. Dans certains pays, il ne contient qu&#39;une partie du code postal. |
-| `accountBillingAddress.region` | Région | Région de l’adresse | Chaîne | Partie de l’adresse de facturation correspondant à la région, au pays ou au district. |
+| `accountBillingAddress.region` | Région | Région de l’adresse | Chaîne | Partie de l’adresse de facturation correspondant à la zone géographique, au comté ou au district. |
 | `accountBillingAddress.state` | État | État | Chaîne | Nom de l’état de l’adresse de facturation. Il s’agit d’un champ à structure libre. |
-| `accountBillingAddress.street1` | Rue 1 | Rue 1 | Chaîne | Informations au niveau de la rue par Principal pour l’adresse de facturation, qui incluent généralement le numéro de l’appartement, le numéro de la rue et le nom de la rue. |
+| `accountBillingAddress.street1` | Rue 1 | Rue 1 | Chaîne | Informations principales au niveau de la rue pour l’adresse de facturation, qui comprennent généralement le numéro d’appartement, le numéro de rue et le nom de rue. |
 | `accountName` | Nom | Nom | Chaîne | **Champ obligatoire** <br/>Nom de la société. Ce champ peut contenir jusqu’à 255 caractères. |
 | `accountOrganization.annualRevenue.amount` | Revenus annuels | Revenus annuels | Nombre | Montant estimé du chiffre d’affaires annuel de l’organisation. |
-| `accountOrganization.industry` | Secteur industriel | Secteur industriel | Chaîne | L&#39;industrie attribuée à l&#39;organisation. Il s’agit d’un champ à structure libre et il est conseillé d’utiliser une valeur structurée pour les requêtes ou d’utiliser la propriété `xdm:classifier`. |
+| `accountOrganization.industry` | Secteur industriel | Secteur industriel | Chaîne | Secteur d’activité attribué à l’organisation. Il s’agit d’un champ à structure libre et il est conseillé d’utiliser une valeur structurée pour les requêtes ou d’utiliser la propriété `xdm:classifier`. |
 | `accountOrganization.logoUrl` | Logo URL | Logo URL | Chaîne | Chemin à associer à l’URL d’une instance Salesforce (par exemple, `https://yourInstance.salesforce.com/`) pour générer une URL afin de demander l’image de profil du réseau social associée au compte. L’URL générée renvoie une redirection HTTP (code 302) vers l’image de profil du réseau social pour le compte. |
 | `accountOrganization.numberOfEmployees` | Nombre d&#39;employés | Nombre d&#39;employés | Nombre entier | Nombre d’employés dans l’organisation. |
 | `accountOrganization.SICCode` | Code SIC | Code SIC | Chaîne | Le code SIC (Standard Industrial Classification) est un code à quatre chiffres qui classe les secteurs d’activité auxquels appartiennent les entreprises en fonction de leurs activités commerciales. |
 | `accountOrganization.website` | URL du site web | Nom du domaine | Chaîne | URL du site web de l’organisation. |
 | `accountPhone.number` | S/O | Numéro de téléphone du compte | Chaîne | Numéro de téléphone associé au compte. |
-| `accountSourceType` | S/O | Type de source | Chaîne | Type de Source du compte. |
+| `accountSourceType` | S/O | Type de source | Chaîne | Type de source du compte. |
 
 <!--
  ## XDM Business Opportunity attributes

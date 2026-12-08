@@ -1,6 +1,6 @@
 ---
-title: Sélectionner des champs et des événements d’expérience
-description: Sélectionnez des événements et des champs Experience Platform pour déclencher une prise de décision en temps réel dans les parcours en fonction du comportement du client.
+title: Événements et champs d’expérience Select
+description: Événements et champs Select Experience Platform pour déclencher une prise de décision en temps réel dans les parcours en fonction du comportement du client.
 feature: Setup, Integrations
 role: Admin
 solution: Journey Optimizer B2B Edition, Experience Platform
@@ -26,28 +26,28 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: b5346fc612e8664b7ddbbf40f07789d0c4069117
+source-git-commit: 1d739148fbf05e510451628fe49892c016211d1b
 workflow-type: tm+mt
-source-wordcount: '1639'
+source-wordcount: '1650'
 ht-degree: 13%
 ---
-# Sélectionner des événements d’expérience et des champs
+# Événements et champs d’expérience Select
 
-Les administrateurs peuvent sélectionner des Adobe Experience Platform (AEP) spécifiques [Événements d’expérience](https://experienceleague.adobe.com/fr/docs/experience-platform/xdm/classes/experienceevent){target="_blank"} et leurs champs associés dans le schéma d’union des événements d’expérience. Une fois la sélection effectuée, les utilisateurs peuvent configurer des règles de prise de décision pour écouter ces événements d’expérience afin d’activer les actions de campagne dynamiques et ciblées basées sur les données d’événement en temps quasi réel.
+Les administrateurs peuvent sélectionner des [événements d’expérience](https://experienceleague.adobe.com/fr/docs/experience-platform/xdm/classes/experienceevent){target="_blank"} Adobe Experience Platform (AEP) spécifiques et leurs champs associés dans le schéma d’union des événements d’expérience. Une fois la sélection effectuée, les utilisateurs peuvent configurer des règles de prise de décision pour écouter ces événements d’expérience afin d’activer les actions de campagne dynamiques et ciblées basées sur les données d’événement en temps quasi réel.
 
 ![Vidéo](../../assets/do-not-localize/icon-video.svg){width="30"} [Regarder la vidéo de présentation](#overview-video)
 >[!PREREQUISITES]
 >
->L’utilisation des événements d’expérience et des champs dans Journey Optimizer B2B Edition nécessite des schémas d’événement d’expérience activés pour le profil. Pour plus d’informations, consultez [Activer les profils clients en temps réel](https://experienceleague.adobe.com/fr/docs/platform-learn/getting-started-for-data-architects-and-data-engineers/enable-profiles){target="_blank"} dans les tutoriels d’Experience Platform.
+>L’utilisation des événements d’expérience et des champs dans Journey Optimizer B2B Edition nécessite des schémas d’événement d’expérience activés pour le profil. Pour plus d’informations, consultez [Activer les profils clients en temps réel](https://experienceleague.adobe.com/fr/docs/platform-learn/getting-started-for-data-architects-and-data-engineers/enable-profiles){target="_blank"} dans les tutoriels Experience Platform.
 
 L’utilisation des événements d’expérience AEP dans parcours est un processus en deux étapes :
 
-1. Un administrateur [ajoute les événements d’expérience et les champs AEP](#add-an-event) dans les configurations Journey Optimizer B2B Edition.
+1. Un administrateur [ajoute des événements d’expérience AEP et des champs](#add-an-event) dans les configurations Journey Optimizer B2B Edition.
 
 1. Dans un parcours, un marketeur utilise les événements configurés de l&#39;une des deux façons suivantes :
 
-   * Ajoute un nœud _Écouter un événement_ et [sélectionne un événement d’expérience](../journeys/listen-for-event-nodes.md#experience-events-account-people) pour déclencher la progression du parcours en fonction de l’activité d’événement en temps réel au cours du parcours.
-   * Ajoute un nœud _Fractionner les chemins par personnes_ et configure un chemin d’accès pour [filtrer sur un événement](../journeys/split-merge-paths-nodes.md#experience-event-history-filtering) à partir du dossier **[!UICONTROL Historique des événements]**.
+   * Ajoute un nœud _Écouter pour un événement_ et [sélectionne un événement d’expérience](../journeys/listen-for-event-nodes.md#experience-events-account-people) pour déclencher la progression du parcours en fonction de l’activité d’événement en temps réel pendant le parcours.
+   * Ajoute un nœud _Fractionner les chemins par personnes_ et configure un chemin d’accès à [filtrer sur un événement](../journeys/split-merge-paths-nodes.md#experience-event-history-filtering) à partir du dossier **[!UICONTROL Historique des événements]**.
 
 >[!BEGINSHADEBOX]
 
@@ -69,7 +69,7 @@ Lorsque vous sélectionnez des événements pour atteindre les objectifs de votr
 
 >[!NOTE]
 >
->Lors de la sélection de champs XDM pour _[!UICONTROL Standard]_, _[!UICONTROL Relationnel]_ ou _[!UICONTROL Événements]_, seuls les types de données de base sont pris en charge (chaîne, entier, double et booléen). Les tableaux et les objets ne sont pas autorisés.
+>Lors de la sélection de champs XDM pour _[!UICONTROL Standard]_, _[!UICONTROL Relationnel]_ ou _[!UICONTROL Événements]_, seuls les types de données scalaires sont pris en charge. Les tableaux, mappages et objets ne sont pas autorisés. Pour connaître les types de données pris en charge et leurs limites de valeur, consultez [Types et limites de champs pris en charge](./xdm-field-management.md#field-types-limits).
 
 >[!ENDSHADEBOX]
 
@@ -81,7 +81,7 @@ Lorsque vous sélectionnez des événements pour atteindre les objectifs de votr
 
    ![Accéder aux événements d’expérience sélectionnés](./assets/configurations-xdm-classes-events.png){width="800" zoomable="yes"}
 
-   La liste s’affiche en fonction de la colonne _[!UICONTROL Dernière mise à jour]_, les événements les plus récemment mis à jour étant en haut par défaut.
+   La liste est affichée en fonction de la colonne _[!UICONTROL Dernière mise à jour]_, les événements les plus récemment mis à jour étant en haut par défaut.
 
    Sur cette page, vous pouvez [sélectionner](#add-an-event) et [modifier](#edit-an-event) les événements à utiliser dans les parcours.
 
@@ -89,7 +89,7 @@ Lorsque vous sélectionnez des événements pour atteindre les objectifs de votr
 
 ### Filtrer la liste des événements {#filter-the-event-list}
 
-Saisissez du texte dans le champ _[!UICONTROL Rechercher]_ pour filtrer les événements affichés afin qu’ils correspondent au nom de l’événement.
+Saisissez du texte dans le champ _[!UICONTROL Rechercher]_ pour filtrer les événements affichés afin qu&#39;ils correspondent au nom de l&#39;événement.
 
 ![Filtrer la liste des événements sélectionnés par nom](./assets/configurations-xdm-classes-events-search.png){width="600" zoomable="yes"}
 
@@ -97,7 +97,7 @@ Saisissez du texte dans le champ _[!UICONTROL Rechercher]_ pour filtrer les év�
 
 Pour rendre un événement d’expérience disponible pour un nœud _Écouter un événement_ dans un parcours, sélectionnez l’événement et les champs pris en charge.
 
-1. Cliquez sur **[!UICONTROL Sélectionner un événement d’expérience]** en haut à droite.
+1. Cliquez sur **[!UICONTROL Événement d’expérience Select]** en haut à droite.
 
    La page de détails de l’événement s’affiche. Sur cette page, vous pouvez choisir le type d’événement et les champs.
 
@@ -105,25 +105,25 @@ Pour rendre un événement d’expérience disponible pour un nœud _Écouter un
 
 1. Choisissez le type d’événement.
 
-   * Cliquez sur **[!UICONTROL Sélectionner le type d’événement]**.
+   * Cliquez sur **[!UICONTROL Type d’événement Select]**.
 
    * Dans la boîte de dialogue, choisissez le type d’événement.
 
      Utilisez le champ _[!UICONTROL Rechercher]_ pour filtrer la liste affichée par nom. Utilisez le curseur **[!UICONTROL Afficher uniquement les champs sélectionnés]** pour passer en revue les sélections actuelles.
 
-     ![Boîte de dialogue Sélectionner le type d’événement](./assets/configurations-xdm-classes-select-event-type-dialog.png){width="450" zoomable="yes"}
+     Boîte de dialogue ![Type d’événement Select](./assets/configurations-xdm-classes-select-event-type-dialog.png){width="450" zoomable="yes"}
 
    * Cliquez sur **[!UICONTROL Sélectionner]**.
 
 1. Choisissez un ou plusieurs champs pour le type d&#39;événement.
 
-   * Cliquez sur **[!UICONTROL Sélectionner les champs]**.
+   * Cliquez sur **[!UICONTROL Champs Select]**.
 
    * Dans la boîte de dialogue, sélectionnez les champs à utiliser comme contraintes pour les événements correspondants.
 
      Utilisez le champ _[!UICONTROL Rechercher]_ pour filtrer la liste affichée par nom. Utilisez le curseur **[!UICONTROL Afficher uniquement les champs sélectionnés]** pour passer en revue les sélections actuelles.
 
-     ![Boîte de dialogue Sélectionner les champs](./assets/configurations-xdm-classes-select-fields-dialog.png){width="450" zoomable="yes"}
+     Boîte de dialogue ![Champs Select](./assets/configurations-xdm-classes-select-fields-dialog.png){width="450" zoomable="yes"}
 
    * Cliquez sur **[!UICONTROL Sélectionner]**.
 
@@ -137,17 +137,17 @@ Pour modifier les champs, modifiez les détails de l’événement.
 
 1. Cliquez sur le nom de l’événement ou cliquez sur l’icône _Plus_ ( **...** ) et choisissez **[!UICONTROL Modifier]**.
 
-   ![Cliquez sur l’icône du menu Plus &#x200B;](./assets/configurations-xdm-classes-events-more-menu.png){width="500" zoomable="yes"}
+   ![Cliquez sur l&#39;icône du menu Plus](./assets/configurations-xdm-classes-events-more-menu.png){width="500" zoomable="yes"}
 
-1. Cliquez sur **[!UICONTROL Modifier les champs]** pour ouvrir la boîte de dialogue _[!UICONTROL Sélectionner des champs]_ et ajouter d’autres champs.
+1. Cliquez sur **[!UICONTROL Modifier les champs]** pour ouvrir la boîte de dialogue _[!UICONTROL Champs Select]_ et ajouter d’autres champs.
 
    Vous ne pouvez pas supprimer des champs précédemment sélectionnés après la publication d’un parcours qui utilise cet événement.
 
-1. Cliquez sur **[!UICONTROL Sélectionner]** pour enregistrer vos sélections.
+1. Cliquez sur **[!UICONTROL Select]** pour enregistrer vos sélections.
 
 ### Supprimer un événement {#remove-an-event}
 
-Pour empêcher l’utilisation d’un événement d’expérience dans un nœud _Écouter un événement_ au sein d’un parcours, supprimez l’événement . Vous ne pouvez pas supprimer un événement si un parcours dont le statut est _Planifié_, _En ligne_ ou _Terminé_ l’utilise.
+Pour empêcher l’utilisation d’un événement d’expérience dans un nœud _Écouter un événement_ dans un parcours, supprimez l’événement. Vous ne pouvez pas supprimer un événement si un parcours dont le statut est _Planifié_, _Actif_ ou _Terminé_ l’utilise.
 
 1. Cliquez sur l’icône _Plus_ ( **...** ) en regard du nom de l’événement et choisissez **[!UICONTROL Supprimer]**.
 
@@ -157,7 +157,7 @@ Pour empêcher l’utilisation d’un événement d’expérience dans un nœud 
 
 ## Événements et champs {#events-and-fields}
 
-Par [!DNL Journey Optimizer B2B Edition], certaines activités au niveau des personnes sont capturées en tant qu’événements d’expérience [!DNL Experience Platform]. Ces événements sont stockés dans un jeu de données système qui utilise le schéma d’événement d’expérience XDM et inclut des groupes de champs spécifiques au parcours. Vous pouvez utiliser ces événements dans  comme tout autre événement d’expérience.
+Pour [!DNL Journey Optimizer B2B Edition], certaines activités au niveau des personnes sont capturées en tant qu’[!DNL Experience Platform] événements d’expérience. Ces événements sont stockés dans un jeu de données système qui utilise le schéma d’événement d’expérience XDM et inclut des groupes de champs spécifiques au parcours. Vous pouvez utiliser ces événements dans [!UICONTROL Journey Optimizer B2B Edition] comme tout autre événement d’expérience.
 
 Chaque événement expose un ensemble défini de champs qui peuvent être utilisés dans le parcours _Écouter un événement_ nœuds (prise de décision basée sur des événements). Pour déterminer les événements et les champs à utiliser dans ces nœuds de parcours, passez en revue les types d’événements disponibles et leurs champs :
 
@@ -165,7 +165,7 @@ Chaque événement expose un ensemble défini de champs qui peuvent être utilis
 
 Cet événement effectue le suivi lorsqu’un e-mail marketing a été envoyé à une personne.
 
-Type d’événement : `directMarketing.emailSent`
+Type d&#39;événement : `directMarketing.emailSent`
 
 +++Champs
 
@@ -193,7 +193,7 @@ Type d’événement : `directMarketing.emailSent`
 
 Cet événement effectue le suivi lorsqu’un e-mail a été correctement envoyé au service de messagerie d’une personne.
 
-Type d’événement : `directMarketing.emailDelivered`
+Type d&#39;événement : `directMarketing.emailDelivered`
 
 +++Champs
 
@@ -221,7 +221,7 @@ Type d’événement : `directMarketing.emailDelivered`
 
 Cet événement effectue le suivi lorsqu’une personne a ouvert un e-mail marketing.
 
-Type d’événement : `directMarketing.emailOpened`
+Type d&#39;événement : `directMarketing.emailOpened`
 
 +++Champs
 
@@ -253,7 +253,7 @@ Type d’événement : `directMarketing.emailOpened`
 
 Cet événement effectue le suivi lorsqu’une personne clique sur un lien dans un e-mail marketing.
 
-Type d’événement : `directMarketing.emailClicked`
+Type d&#39;événement : `directMarketing.emailClicked`
 
 +++Champs
 
@@ -286,7 +286,7 @@ Type d’événement : `directMarketing.emailClicked`
 
 Cet événement effectue le suivi du rebond d’un e-mail envoyé à une personne.
 
-Type d’événement : `directMarketing.emailBounced`
+Type d&#39;événement : `directMarketing.emailBounced`
 
 +++Champs
 
@@ -317,7 +317,7 @@ Type d’événement : `directMarketing.emailBounced`
 
 Cet événement effectue le suivi des soft bounces d&#39;un e-mail envoyé à une personne.
 
-Type d’événement : `directMarketing.emailBouncedSoft`
+Type d&#39;événement : `directMarketing.emailBouncedSoft`
 
 +++Champs
 
@@ -348,7 +348,7 @@ Type d’événement : `directMarketing.emailBouncedSoft`
 
 Cet événement effectue le suivi lorsqu’une personne s’est désabonnée d’un e-mail marketing.
 
-Type d’événement : `directMarketing.emailUnsubscribed`
+Type d&#39;événement : `directMarketing.emailUnsubscribed`
 
 +++Champs
 
@@ -376,7 +376,7 @@ Type d’événement : `directMarketing.emailUnsubscribed`
 
 Ce type d’événement est la méthode standard pour marquer l’accès comme une page vue.
 
-Type d’événement : `web.webpagedetails.pageViews`
+Type d&#39;événement : `web.webpagedetails.pageViews`
 
 +++Champs
 
@@ -407,7 +407,7 @@ Type d’événement : `web.webpagedetails.pageViews`
 
 Cet événement effectue le suivi lorsqu’une personne a rempli un formulaire sur une page web.
 
-Type d’événement : `web.formFilledOut`
+Type d&#39;événement : `web.formFilledOut`
 
 +++Champs
 
@@ -438,7 +438,7 @@ Type d’événement : `web.formFilledOut`
 
 L’événement signale que le SDK Web a automatiquement enregistré un clic sur le lien.
 
-Type d’événement : `web.webinteraction.linkClicks`
+Type d&#39;événement : `web.webinteraction.linkClicks`
 
 +++Champs
 
@@ -469,7 +469,7 @@ Type d’événement : `web.webinteraction.linkClicks`
 
 Cet événement permet de déterminer à quel moment un moment intéressant a été enregistré pour une personne.
 
-Type d’événement : `leadOperation.interestingMoment`
+Type d&#39;événement : `leadOperation.interestingMoment`
 
 +++Champs
 

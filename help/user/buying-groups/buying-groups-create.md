@@ -1,6 +1,6 @@
 ---
 title: Créer des groupes d'achats
-description: Créez des groupes d’achats automatisés en sélectionnant les centres d’intérêt des solutions et les audiences de compte pour les parcours de compte ciblés dans Journey Optimizer B2B edition.
+description: Créez des groupes d’achats automatisés en sélectionnant les centres d’intérêt des solutions et les audiences de compte pour les parcours de compte ciblés dans Journey Optimizer B2B Edition.
 feature: Buying Groups
 role: User
 exl-id: 60d0a5f3-cd12-4c36-bdc4-c37c4913ac0a
@@ -20,20 +20,18 @@ level_v2:
     internal-label: Beginner
 autotag-review: 2026-03-30T21:45:20.382Z
 TQID: https://experienceleague.adobe.com/qHzxSCz9m5JzAbc6g0v2y5m4nXs7O2-TALzA-PjA3GE
-source-git-commit: 9baf03a1ddc1733385b0398ffadde8f548c431cc
+source-git-commit: 77228c1dddcf4a22335b3c5725e996e40c61a9cd
 workflow-type: tm+mt
-source-wordcount: 281
+source-wordcount: '281'
 ht-degree: 4%
-
 ---
-
 # Créer des groupes d’achat
 
-Une fois le groupe d&#39;achat créé, il peut être utilisé dans un parcours de compte via le [intérêt de la solution](./solution-interests.md).
+Une fois le groupe d&#39;achat créé, il est disponible pour être utilisé dans un parcours de compte via l&#39;intérêt [solution](./solution-interests.md).
 
 1. Dans le volet de navigation de gauche, cliquez sur **[!UICONTROL Achats de groupes]**.
 
-1. Dans la page _[!UICONTROL Groupes d&#39;achats]_, cliquez sur **[!UICONTROL Créer des groupes d&#39;achats]** en haut à droite de la page.
+1. Dans la page _[!UICONTROL Groupes d&#39;achat]_, cliquez sur **[!UICONTROL Créer des groupes d&#39;achat]** en haut à droite de la page.
 
    ![Cliquez sur Créer des groupes d&#39;achats](./assets/buying-groups-create.png){width="700" zoomable="yes"}
 
@@ -47,17 +45,17 @@ La première page fournit des conseils sur les prérequis/composants requis pour
 
 ## Composants
 
-1. Sélectionnez chaque composant à utiliser :
+1. Select chaque composant que vous souhaitez utiliser :
 
-   * **[!UICONTROL Intérêt de la solution]** - Sélectionnez l’intérêt de la solution dans la liste.
+   * **[!UICONTROL Intérêt pour la solution]** - Select l’intérêt pour la solution dans la liste.
 
    * **[!UICONTROL Audience du compte]** - Cliquez sur # et sélectionnez une audience de compte dans la liste.
 
-   Sous _[!UICONTROL Propriétés]_, le nom des groupes d’achats est généré automatiquement (lecture seule) sous la forme &lt; Nom de la solution > pour &lt; Nom du compte >.
+   Sous _[!UICONTROL Propriétés]_, le nom des groupes d&#39;achats est généré automatiquement (lecture seule) en tant que &lt; Nom de la solution > pour &lt; Nom du compte >.
 
    ![Cliquez sur Créer des groupes d&#39;achats](./assets/buying-groups-create-components.png){width="700" zoomable="yes"}
 
-1. Après avoir sélectionné la solution, les intérêts et l’audience du compte, cliquez sur **[!UICONTROL Créer]**.
+1. Après avoir sélectionné la solution qui vous intéresse et l’audience du compte, cliquez sur **[!UICONTROL Créer]**.
 
 ## Confirmation
 
@@ -67,9 +65,9 @@ La boîte de dialogue de confirmation fournit un résumé du processus des group
 
 ## Traitements de création de groupe d’achat
 
-La tâche de création crée automatiquement des groupes d’achats pour chaque nouveau compte dans l’audience du compte. Vous pouvez accéder à l’onglet _[!UICONTROL Intérêt de la solution]_ qui affiche le nombre de traitements de création créés pour chaque intérêt de la solution. Cliquez sur le nombre dans la colonne **[!UICONTROL Traitements de création du groupe d’achat]** pour afficher la liste des traitements de création.
+La tâche de création crée automatiquement des groupes d’achats pour chaque nouveau compte dans l’audience du compte. Vous pouvez accéder à l’onglet _[!UICONTROL Intérêt de la solution]_, qui affiche le nombre de tâches de création créées pour chaque intérêt de la solution. Cliquez sur le nombre dans la colonne **[!UICONTROL Traitements de création du groupe d&#39;achat]** pour afficher la liste des traitements de création.
 
-![Achat d&#39;offres groupées par intérêt de solution](./assets/solution-interest-buying-group-jobs.png){width="700" zoomable="yes"}
+![Achat de tâches de groupe par intérêt de solution](./assets/solution-interest-buying-group-jobs.png){width="700" zoomable="yes"}
 
 <!--
  Other buying group activities:
@@ -81,4 +79,4 @@ Remove a member of the buying group.
 
 ## Vidéo pratique
 
->[!VIDEO](https://video.tv.adobe.com/v/3451763/?captions=fre_fr&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3509266/?captions=fre_fr&learn=on)
