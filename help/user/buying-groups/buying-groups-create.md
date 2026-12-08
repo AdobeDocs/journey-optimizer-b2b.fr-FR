@@ -79,4 +79,4 @@ Remove a member of the buying group.
 
 ## Vidéo pratique
 
->[!VIDEO](https://video.tv.adobe.com/v/3509254/?learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3509266/?captions=fre_fr&learn=on)
