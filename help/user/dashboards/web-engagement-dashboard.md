@@ -34,7 +34,7 @@ topic_v2:
 source-git-commit: 33d5362f38ad8230c124c787ec99f70ce63447c4
 workflow-type: tm+mt
 source-wordcount: '605'
-ht-degree: 10%
+ht-degree: 13%
 ---
 # Tableau de bord d’engagement web
 
@@ -87,7 +87,7 @@ Ce tableau affiche les 10 pages web les plus consultées, ce qui vous permet d�
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_region"
 >title="Pages vues par zone géographique des comptes"
->abstract="Nombre de pages vues par région géographique des comptes associés activement."
+>abstract="Nombre de pages vues par zone géographique des comptes activement associés."
 
 Cette visualisation affiche le nombre de pages vues par région de compte pour les vues avec une association de compte active. Utilisez-le pour comparer l’activité web entre les régions. Passez la souris sur une barre du graphique pour afficher les détails suivants :
 
@@ -101,7 +101,7 @@ Cette visualisation affiche le nombre de pages vues par région de compte pour l
 >[!CONTEXTUALHELP]
 >id="ajo-b2b_web_engagement_page_views_by_industry"
 >title="Pages vues par secteur d’activité des comptes"
->abstract="Nombre de pages vues par classification de secteur des comptes associés de manière active."
+>abstract="Nombre de pages vues selon la classification sectorielle des comptes activement associés."
 
 Cette visualisation affiche le nombre de pages vues par secteur de compte pour les vues avec une association de compte active. Utilisez-le pour comparer l’activité web entre les secteurs d’activité. Passez la souris sur une barre du graphique pour afficher les détails suivants :
 
