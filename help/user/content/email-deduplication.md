@@ -43,9 +43,9 @@ Pour vous assurer que le même e-mail n’est pas envoyé plusieurs fois à la m
 
 Voici quelques scénarios clés à prendre en compte pour activer la déduplication des e-mails :
 
-* **L’adresse e-mail n’est pas utilisée comme identité dans Real-Time CDP** - La même adresse e-mail peut apparaître dans plusieurs profils de personne. Si ces profils en double remplissent les critères du même parcours et que vous souhaitez empêcher l’envoi de l’e-mail plusieurs fois, activez cette fonctionnalité.
+* **L’adresse e-mail n’est pas utilisée comme identité dans Real-Time CDP**. La même adresse e-mail peut apparaître dans plusieurs profils de personne. Si ces profils en double remplissent les critères du même parcours et que vous souhaitez empêcher l’envoi de l’e-mail plusieurs fois, activez cette fonctionnalité.
 
-* **Personne unique associée à plusieurs comptes** - Si votre modèle de données [!DNL Real-Time CDP] associe une seule personne à plusieurs comptes, activez cette fonctionnalité pour éviter d’envoyer deux fois le même e-mail lorsque plusieurs profils ayant la même adresse e-mail sont qualifiés pour le même parcours.
+* **Une seule personne associée à plusieurs comptes** - Si votre modèle de données [!DNL Real-Time CDP] associe une seule personne à plusieurs comptes, activez cette fonctionnalité pour éviter d’envoyer le même e-mail deux fois lorsque plusieurs profils avec la même adresse e-mail sont qualifiés pour le même parcours.
 
 >[!NOTE]
 >
@@ -57,15 +57,15 @@ Pour activer la déduplication des e-mails pour un parcours de compte :
 
 1. Ouvrez un parcours de compte.
 
-1. Cliquez sur **[!UICONTROL Plus]** (**...**) dans le coin supérieur droit de l’espace de travail du parcours.
+1. Cliquez Sur **[!UICONTROL Plus]** (**...**) dans le coin supérieur droit de l’espace de travail du parcours.
 
-   Espace de travail de Parcours ![avec menu Plus développé affichant l’option Déduplication des e-mails](./assets/email-deduplication-more-menu.png){width="450"}
+   ![Espace de travail de Parcours avec menu Plus développé affichant l&#39;option Déduplication des e-mails](./assets/email-deduplication-more-menu.png){width="450"}
 
-1. Choisissez **[!UICONTROL Déduplication des e-mails]**.
+1. Choisissez **[!UICONTROL Déduplication Des E-Mails]**.
 
 1. Dans la boîte de dialogue, cochez la case **[!UICONTROL Déduplication des e-mails]**.
 
-   ![Boîte de dialogue Déduplication des e-mails avec bouton bascule activé](./assets/email-deduplication-dialog.png){width="400"}
+   ![Boîte de dialogue de déduplication des e-mails avec bouton bascule activé](./assets/email-deduplication-dialog.png){width="400"}
 
 1. Cliquez sur **[!UICONTROL Enregistrer]**
 

@@ -46,14 +46,14 @@ Dans un parcours de compte, utilisez une action sur les comptes lorsque vous sou
 | ------ | ----------- |
 | [!UICONTROL Moment intéressant du compte] | Type (e-mail, jalon ou web)<br/>Description (facultatif) |
 | [!UICONTROL Activer vers la destination] | Sélectionner une destination |
-| [!UICONTROL Ajouter un compte à un (autre) Parcours] | Sélectionner le parcours de compte dynamique |
+| [!UICONTROL Ajouter un compte à un (autre) Parcours] | parcours de compte dynamique Select |
 | [!UICONTROL Ajouter à la liste des comptes] | Sélectionner la liste de comptes statiques actifs |
-| [!UICONTROL Désactiver à partir de la destination] | Sélectionner une audience virtuelle existante<br/>Sélectionner une destination |
-| [!UICONTROL Supprimer le compte du Parcours] | Sélectionner le parcours de compte dynamique |
-| [!UICONTROL Supprimer de la liste des comptes] | Sélectionner une liste de comptes statiques actifs |
-| [!UICONTROL Mettre à jour le profil de compte] | Sélectionner un attribut<br/>Nouvelle valeur |
-| [!UICONTROL Mettre À Jour L&#39;Étape Du Groupe D&#39;Achats] | Sélectionner la solution qui vous intéresse<br/>Sélectionner l&#39;étape du groupe d&#39;achat |
-| [!UICONTROL Mettre À Jour Le Statut Du Groupe D&#39;Achats] | Sélectionnez la solution qui vous intéresse<br/>Statut (obligatoire, 50 caractères max.) |
+| [!UICONTROL Désactiver à partir de la destination] | Destination Select existing virtual audience<br/>Select |
+| [!UICONTROL Supprimer le compte du Parcours] | parcours de compte dynamique Select |
+| [!UICONTROL Supprimer de la liste des comptes] | Select d’une liste de comptes statiques actifs |
+| [!UICONTROL Mettre à jour le profil de compte] | Attribut Select<br/>Nouvelle valeur |
+| [!UICONTROL Mettre À Jour L&#39;Étape Du Groupe D&#39;Achats] | Select <br/>étape du groupe d&#39;achat Select |
+| [!UICONTROL Mettre À Jour Le Statut Du Groupe D&#39;Achats] | Intérêt pour la solution Select<br/>Statut (obligatoire, 50 caractères max.) |
 
 >[!NOTE]
 >
@@ -71,7 +71,7 @@ Dans un parcours de compte, utilisez une action sur les comptes lorsque vous sou
 
 1. Dans les propriétés de nœud sur la droite, choisissez **[!UICONTROL Comptes]** pour l’action.
 
-1. Sélectionnez une action dans la liste et définissez ses valeurs.
+1. Select une action de la liste et définissez toutes les valeurs de l’action.
 
    ![Nœud de Parcours - effectuer une action sur un compte](./assets/node-take-action-account.png){width="700" zoomable="yes"}
 
@@ -93,7 +93,7 @@ _Pour ajouter un nœud Activer au nœud de destination :_
 
 1. Avec le nœud _Prendre une action_ sélectionné dans la zone de travail de parcours, définissez l’action **[!UICONTROL Action sur les comptes]** sur **[!UICONTROL Activer vers la destination]**.
 
-1. Cliquez sur **[!UICONTROL Sélectionner la destination]**.
+1. Cliquez sur **[!UICONTROL Destination Select]**.
 
    ![nœud de Parcours - agir sur les comptes - activer vers la destination](./assets/node-activate-destination-select-destination.png){width="600" zoomable="yes"}
 
@@ -111,9 +111,9 @@ _Pour ajouter un nœud Désactiver à partir de la destination :_
 
    ![nœud de Parcours - agir sur les comptes - désactiver dans le menu de destination](./assets/node-deactivate-destination-menu.png){width="500" zoomable="yes"}
 
-1. Sous **[!UICONTROL Audience virtuelle]**, cliquez sur **[!UICONTROL Sélectionner une audience virtuelle existante]** et choisissez l’audience virtuelle dont vous souhaitez supprimer les comptes de la destination.
+1. Sous **[!UICONTROL Audience virtuelle]**, cliquez sur **[!UICONTROL Audience virtuelle existante de Select]** et sélectionnez l’audience virtuelle dont vous souhaitez supprimer les comptes de la destination.
 
-1. Sous **[!UICONTROL Désactiver de la destination]**, cliquez sur **[!UICONTROL Sélectionner la destination]** et choisissez la destination depuis laquelle supprimer les comptes.
+1. Sous **[!UICONTROL Désactiver de la destination]**, cliquez sur **[!UICONTROL Destination Select]** et choisissez la destination depuis laquelle supprimer les comptes.
 
    Une fois que vous avez configuré le nœud _Désactiver à partir de la destination_, il affiche l’audience virtuelle et la destination sélectionnées.
 
@@ -129,18 +129,18 @@ Dans un parcours de compte ou de personne, utilisez une action sur les personnes
 | ------- | ------ | ------------ | ----------- |
 | [Journey Optimizer B2B](#journey-optimizer-b2b-actions) | [!UICONTROL Ajouter une personne à un (autre) parcours] | <li>Parcours de compte (Action sur les personnes) <li>Parcours d’une personne | <li>Sélectionner un parcours de personne actif |
 | | [!UICONTROL Ajouter à l’audience externe du client] | <li>Parcours de compte <li>Parcours d’une personne | <li>Sélectionner une audience de clients externe |
-| | [!UICONTROL Ajouter à la liste des personnes] | <li>Parcours de compte (Action sur les personnes) <li>Parcours d’une personne | <li>Sélectionner une liste de personnes statique |
+| | [!UICONTROL Ajouter à la liste des personnes] | <li>Parcours de compte (Action sur les personnes) <li>Parcours d’une personne | <li>Liste statique des personnes de Select |
 | | [!UICONTROL Affecter au groupe d&#39;achat] | <li>Parcours de compte | <li>Sélectionner l’intérêt de la solution <li>Sélectionner un rôle |
 | | [!UICONTROL Moment D’Intérêt Pour La Personne] | <li>Parcours de compte <li>Parcours d’une personne | <li>Type <li>Description |
 | | [!UICONTROL Personnaliser l’expérience web] (Beta) | <li>Parcours de compte | <li>Créer/modifier une expérience web |
 | | [!UICONTROL Supprimer du groupe d&#39;achat] | <li>Parcours de compte | <li>Sélectionner l’intérêt de la solution |
-| | [!UICONTROL Supprimer de la liste des personnes] | <li>Parcours de compte (Action sur les personnes) <li>Parcours d’une personne | <li>Sélectionner une liste de personnes statique |
+| | [!UICONTROL Supprimer de la liste des personnes] | <li>Parcours de compte (Action sur les personnes) <li>Parcours d’une personne | <li>Liste statique des personnes de Select |
 | | [!UICONTROL Supprimer une personne du Parcours] | <li>Parcours d’une personne | <li>Sélectionner un parcours de personne |
 | | [!UICONTROL Envoyer un e-mail] | <li>Parcours de compte <li>Parcours d’une personne | <li>Créer un e-mail <li>Optimisation de l’heure d’envoi (facultatif, parcours de personne uniquement) |
 | | [!UICONTROL Envoyer des SMS] | <li>Parcours de compte | <li>Créer un SMS |
 | | [!UICONTROL Envoyer WhatsApp] | <li>Parcours de compte | <li>Créer un message WhatsApp |
-| | [!UICONTROL Mettre à jour le profil de la personne] | <li>Parcours de compte <li>Parcours d’une personne | <li>Sélectionner l’attribut de personne <li>Définir une nouvelle valeur |
-| [Marketo Engage](#marketo-engage-actions) | [!UICONTROL Ajouter à la campagne de requête Marketo] | <li>Parcours de compte <li>Parcours d’une personne | <li>Sélectionner un espace de travail Marketo Engage <li>Sélectionner une campagne de demande |
+| | [!UICONTROL Mettre à jour le profil de la personne] | <li>Parcours de compte <li>Parcours d’une personne | <li>Attribut de personne Select <li>Définir une nouvelle valeur |
+| [Marketo Engage](#marketo-engage-actions) | [!UICONTROL Ajouter à la campagne de requête Marketo] | <li>Parcours de compte <li>Parcours d’une personne | <li>Sélectionner un espace de travail Marketo Engage <li>Campagne de demande Select |
 | | [!UICONTROL Ajouter à la liste Marketo] | <li>Parcours de compte <li>Parcours d’une personne | <li>Nom de la connexion Marketo externe <li>Nom de la liste |
 | | [!UICONTROL Supprimer de la liste Marketo] | <li>Parcours de compte <li>Parcours d’une personne | <li>Nom de la connexion Marketo externe <li>Nom de la liste |
 
@@ -152,7 +152,7 @@ Dans un parcours de compte ou de personne, utilisez une action sur les personnes
 
 1. (_parcours de compte uniquement_) Dans les propriétés de nœud sur la droite, choisissez **[!UICONTROL Personnes]** pour le contexte d’action.
 
-1. Sélectionnez une action dans la liste et définissez ses valeurs.
+1. Select une action de la liste et définissez toutes les valeurs de l’action.
 
    ![nœud de Parcours - agir sur les personnes](./assets/node-take-action-people.png){width="700" zoomable="yes"}
 
@@ -164,7 +164,7 @@ Les actions basées sur les personnes B2B de Journey Optimizer sont conçues pou
 
 Utilisez cette action pour ajouter un profil de personne à un parcours de personne en direct. Lorsqu’une personne accède au nœud d’action, le système l’ajoute en tant que membre d’audience pour le parcours de personne spécifié.
 
-Utilisez le sélecteur **[!UICONTROL Sélectionner un Parcours de personne en direct]** pour spécifier le parcours de personne dans lequel vous souhaitez ajouter le profil de personne. Vous pouvez saisir du texte dans le champ pour filtrer la liste.
+Utilisez le sélecteur **[!UICONTROL Parcours de personne dynamique Select]** pour spécifier le parcours de personne dans lequel vous souhaitez ajouter le profil de personne. Vous pouvez saisir du texte dans le champ pour filtrer la liste.
 
 ![Effectuer une action - Ajouter une personne à un (autre) Parcours](./assets/node-action-add-to-person-journey.png){width="300"}
 
@@ -183,7 +183,7 @@ Utilisez cette action pour pousser les personnes vers une audience externe qui p
 Lorsque vous sélectionnez cette action basée sur les personnes, vous pouvez créer une nouvelle audience externe ou en sélectionner une dans la liste des audiences externes existantes.
 
 * Pour les audiences existantes, vous pouvez choisir parmi les audiences de clients externes qui ont été créées dans [!DNL Journey Optimizer B2B Edition] uniquement.
-* Lorsque vous créez une audience et que vous l’utilisez pour cette action de parcours, veillez à connecter la destination. Pour plus d’informations, consultez [Création d’une connexion de destination](https://experienceleague.adobe.com/fr/docs/experience-platform/destinations/ui/connect-destination){target="_blank"} et [Présentation de l’activation](https://experienceleague.adobe.com/fr/docs/experience-platform/destinations/ui/activate/activation-overview#activate-audiences-from-the-destinations-catalog){target="_blank"} dans la documentation [!DNL Experience Platform].
+* Lorsque vous créez une audience et que vous l’utilisez pour cette action de parcours, veillez à connecter la destination. Pour plus d’informations, consultez [Création d’une connexion de destination](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/ui/connect-destination){target="_blank"} et [Présentation de l’activation](https://experienceleague.adobe.com/en/docs/experience-platform/destinations/ui/activate/activation-overview#activate-audiences-from-the-destinations-catalog){target="_blank"} dans la documentation [!DNL Experience Platform].
 
 ![Vidéo](../../assets/do-not-localize/icon-video.svg){width="30"} [Regardez un aperçu vidéo pour l’orchestration de médias achetés](../data/linkedin-account-matched-audiences.md#orchestrate-paid-media-engagement)
 
@@ -209,7 +209,7 @@ _Pour créer une audience externe :_
 
 _Pour utiliser une audience existante :_
 
-1. Cliquez sur **[!UICONTROL Sélectionner une audience de client externe]**.
+1. Cliquez sur **[!UICONTROL Audience client externe Select]**.
 
 1. Dans la boîte de dialogue, sélectionnez l’audience à utiliser.
 
@@ -223,7 +223,7 @@ _Pour utiliser une audience existante :_
 
 Utilisez cette action pour ajouter des personnes à une liste statique de [personnes](../audiences/people-lists.md). Lorsqu’une personne atteint le nœud d’action, le système l’ajoute en tant que membre de la liste sélectionnée. Si la personne est déjà membre, l’action est ignorée.
 
-Cliquez sur **[!UICONTROL Sélectionner]** pour choisir une liste de personnes statique, ou cliquez sur **[!UICONTROL Créer]** pour créer une liste de personnes statique. Pour plus d&#39;informations, voir [Utiliser des listes de personnes dans parcours](../audiences/people-lists-journeys.md).
+Cliquez sur **[!UICONTROL Select]** pour choisir une liste de personnes statique, ou cliquez sur **[!UICONTROL Créer]** pour créer une liste de personnes statique. Pour plus d&#39;informations, voir [Utiliser des listes de personnes dans parcours](../audiences/people-lists-journeys.md).
 
 ![Effectuer une action - Ajouter à la liste des personnes](./assets/node-action-add-to-people-list.png){width="300"}
 
@@ -265,7 +265,7 @@ Utilisez cette action pour supprimer des profils de personnes d&#39;un [groupe d
 
 Utilisez cette action pour supprimer des personnes d&#39;une liste statique de [personnes](../audiences/people-lists.md). Lorsqu’une personne atteint le nœud d’action, le système la supprime de la liste sélectionnée. Si la personne n’est pas membre, l’action est ignorée.
 
-Cliquez sur **[!UICONTROL Sélectionner]** pour choisir la liste des personnes statique. Pour plus d&#39;informations, voir [Utiliser des listes de personnes dans parcours](../audiences/people-lists-journeys.md).
+Cliquez sur **[!UICONTROL Select]** pour choisir la liste des personnes statique. Pour plus d&#39;informations, voir [Utiliser des listes de personnes dans parcours](../audiences/people-lists-journeys.md).
 
 ![Effectuer une action - Supprimer de la liste des personnes](./assets/node-action-remove-from-people-list.png){width="300"}
 
@@ -275,7 +275,7 @@ Cliquez sur **[!UICONTROL Sélectionner]** pour choisir la liste des personnes s
 
 Utilisez cette action pour supprimer un profil de personne d’un parcours de personnes. Lorsqu’une personne accède au nœud d’action, le système la supprime en tant que membre d’audience pour le parcours de personne spécifié.
 
-Utilisez le sélecteur **[!UICONTROL Sélectionner le Parcours de personne]** pour spécifier le parcours de personne dans lequel vous souhaitez supprimer le profil de personne. Vous pouvez saisir du texte dans le champ pour filtrer la liste.
+Utilisez le sélecteur **[!UICONTROL Parcours de personne Select]** pour spécifier le parcours de personne dans lequel vous souhaitez supprimer le profil de personne. Vous pouvez saisir du texte dans le champ pour filtrer la liste.
 
 ![Effectuer une action - Supprimer une personne du Parcours](./assets/node-action-remove-from-person-journey.png){width="300"}
 
@@ -313,7 +313,7 @@ Utilisez cette action pour envoyer un message WhatsApp. Vous pouvez créer, pers
 
 +++[!UICONTROL Mettre à jour le profil de la personne]
 
-Utilisez cette action pour modifier la valeur d&#39;un attribut de profil de [personnes](../admin/field-mapping.md#xdm-business-person-attributes). Sélectionnez l’attribut, puis définissez la nouvelle valeur.
+Utilisez cette action pour modifier la valeur d&#39;un attribut de profil de [personnes](../admin/field-mapping.md#xdm-business-person-attributes). Select de l’attribut, puis définition de la nouvelle valeur.
 
 ![Agir - Mettre à jour le profil d&#39;une personne](./assets/node-action-update-person-profile.png){width="300"}
 
@@ -337,7 +337,7 @@ Par exemple, supprimez les campagnes dans Marketo Engage pour les personnes qui 
 
 +++[!UICONTROL Ajouter à la campagne de requête Marketo]
 
-Utilisez cette action pour ajouter des profils de personnes à une [campagne de requêtes](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/core-marketo-concepts/smart-campaigns/flow-actions/request-campaign){target="_blank"} dans une instance Marketo Engage connectée.
+Utilisez cette action pour ajouter des profils de personnes à une [campagne de requêtes](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/core-marketo-concepts/smart-campaigns/flow-actions/request-campaign){target="_blank"} dans une instance Marketo Engage connectée.
 
 Sélectionnez tout d’abord une instance Marketo Engage connectée. Sélectionnez ensuite le nom de la campagne de requête.
 
@@ -347,7 +347,7 @@ Sélectionnez tout d’abord une instance Marketo Engage connectée. Sélectionn
 
 +++[!UICONTROL Ajouter à la liste Marketo]
 
-Utilisez cette action pour ajouter des personnes à une [liste statique](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/core-marketo-concepts/smart-lists-and-static-lists/static-lists/understanding-static-lists){target="_blank"} dans une instance Marketo Engage connectée.
+Utilisez cette action pour ajouter des personnes à une [liste statique](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/core-marketo-concepts/smart-lists-and-static-lists/static-lists/understanding-static-lists){target="_blank"} dans une instance Marketo Engage connectée.
 
 Sélectionnez tout d’abord une instance Marketo Engage connectée. Sélectionnez ensuite le nom de la liste.
 
@@ -357,7 +357,7 @@ Sélectionnez tout d’abord une instance Marketo Engage connectée. Sélectionn
 
 +++[!UICONTROL Supprimer de la liste Marketo]
 
-Utilisez cette action pour supprimer des personnes d&#39;une [liste statique](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/core-marketo-concepts/smart-lists-and-static-lists/static-lists/understanding-static-lists){target="_blank"} dans Marketo Engage.
+Utilisez cette action pour supprimer des personnes d&#39;une [liste statique](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/core-marketo-concepts/smart-lists-and-static-lists/static-lists/understanding-static-lists){target="_blank"} dans Marketo Engage.
 
 Sélectionnez tout d’abord une instance Marketo Engage connectée. Sélectionnez ensuite le nom de la liste.
 
@@ -367,4 +367,4 @@ Sélectionnez tout d’abord une instance Marketo Engage connectée. Sélectionn
 
 ## Vidéo de présentation
 
->[!VIDEO](https://video.tv.adobe.com/v/3443247/?captions=fre_fr&learn=on)
+>[!VIDEO](https://video.tv.adobe.com/v/3443207/?learn=on)
