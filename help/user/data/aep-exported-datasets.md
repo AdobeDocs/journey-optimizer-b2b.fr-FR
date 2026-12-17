@@ -23,9 +23,9 @@ topic_v2:
   - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
     internal-label: Data integration
 autotag-review: '2026-09-29T00:00:00.000Z'
-source-git-commit: ddeb4c1a777efa3449470a32784065a14eb6e7d1
+source-git-commit: 714fcbbd652b0f17461b0575f6683eb75bd91d59
 workflow-type: tm+mt
-source-wordcount: '4862'
+source-wordcount: '4889'
 ht-degree: 7%
 ---
 
@@ -38,6 +38,8 @@ Utilisez ce guide pour comprendre ce que contient chaque jeu de données, ce que
 **`AJOB2B-<datasetVersion>-<entity>`**
 
 Ici, `<entity>` décrit les informations, telles que `person`, `account_relational` ou `person_event`. `<datasetVersion>` identifie la version des définitions de champ du jeu de données. Les en-têtes de section affichent les noms documentés ; votre environnement [!DNL Experience Platform] peut également contenir des versions plus anciennes.
+
+Pour analyser l’appartenance à un parcours, les étapes de parcours enregistrées, la chronologie des activités, les détails du compte et les groupes d’achat avec ces jeux de données, consultez les exemples [!DNL Query Service] dans [Requêtes de jeu de données](./aep-query-examples.md).
 
 Pour connaître la configuration des espaces de noms et des schémas qui prend en charge ces exportations, consultez [Espaces de noms et schémas B2B](./namespaces-schemas.md).
 
@@ -70,7 +72,7 @@ Une audience est un groupe de personnes qui répondent à des critères sélecti
 | Personnes et leurs préférences de messagerie | `person` |
 | Détails du compte et coordonnées de la personne | `account_relational`, `person_relational` |
 | Les personnes associées à un compte | `account_member`, `account_person` |
-| Groupes d&#39;achat, leurs membres et changements de statut | `buying_group`, `buying_group_member`, `buying_group_event` |
+| Groupes d’achat, leurs membres, et changements de statut et d’étape | `buying_group`, `buying_group_member`, `buying_group_event` |
 | Parcours de compte et comptes participants | `account_journey`, `account_journey_member`, `account_event` |
 | Parcours de personnes et participants | `person_journey`, `person_journey_member` |
 | Étapes d’un parcours | `account_journey_node`, `person_journey_node`, `journey_node` |
@@ -80,7 +82,7 @@ Les sections suivantes fournissent les noms complets des jeux de données et les
 
 +++Diagramme de relation d&#39;entité
 
-Diagramme de relation d’entité ![&#x200B; pour les jeux de données exportés vers [!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)
+Diagramme de relation d’entité ![ pour les jeux de données exportés vers [!DNL Adobe Experience Platform]](./assets/ajo-b2b-data-model.svg)
 
 +++
 
@@ -99,9 +101,9 @@ Chaque enregistrement décrit une personne, ses identifiants et ses préférence
 | `personKey.sourceKey` |  | Identifiant complet de la personne utilisé pour faire correspondre les enregistrements associés. |
 | `identityMap` |  | Autres identifiants qui aident [!DNL Experience Platform] à reconnaître la même personne sur vos données connectées. |
 | `consents.marketing.email.val` |  | Préférence de marketing par e-mail : `n` indique une désinscription ; `y` indique qu’aucune désinscription n’a été enregistrée dans ce champ. Ce champ seul n’établit pas l’autorisation d’envoyer des e-mails marketing. |
-| `consents.marketing.email.time` |  | Date et heure de la dernière mise à jour de la préférence e-mail. |
+| `consents.marketing.email.time` |  | Heure de mise à jour de l’enregistrement de personne utilisée pour la préférence e-mail exportée. Cela ne se produit pas nécessairement lorsque la préférence e-mail elle-même a changé. |
 | `consents.marketing.email.reason` |  | Motif de désinscription, le cas échéant (défini uniquement en cas de désabonnement). |
-| `isDeleted` |  | Indique si cet enregistrement de personne est marqué comme supprimé. |
+| `isDeleted` |  | Indique si l’enregistrement de la personne est marqué comme supprimé. Cet indicateur n&#39;est pas une demande de suppression d&#39;un [!DNL Real-Time Customer Profile]. |
 
 >[!NOTE]
 >
@@ -125,7 +127,7 @@ Chaque enregistrement lie un compte à une personne. Utilisez ce jeu de données
 
 ## `AJOB2B-1_5_4-buying_group`
 
-Chaque enregistrement décrit un groupe d&#39;achats associé à un compte, y compris son nom, son statut, le centre d&#39;intérêt de la solution, ainsi que ses scores d&#39;engagement et d&#39;exhaustivité. L&#39;étape du groupe d&#39;achat n&#39;est pas renseignée actuellement.
+Chaque enregistrement décrit un groupe d&#39;achats associé à un compte, y compris son nom, son statut, l&#39;étape actuelle, l&#39;intérêt de la solution, ainsi que les scores d&#39;engagement et d&#39;exhaustivité.
 
 **Format :** Format d’enregistrement associé
 
@@ -138,13 +140,9 @@ Chaque enregistrement décrit un groupe d&#39;achats associé à un compte, y co
 | `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte associé. |
 | `solutionInterest` |  | Libellé d’intérêt de la solution. |
 | `buyingGroupStatus` |  | Statut. |
-| `buyingGroupStage` |  | Nom de l&#39;étape du groupe d&#39;achat. |
+| `buyingGroupStage` |  | Nom de l’étape actuelle, lorsqu’une étape et une version d’étape approuvée sont disponibles. |
 | `isDeleted` |  | Indique si cet enregistrement est marqué comme supprimé. |
 | `lastUpdatedDate` |  | Heure de la dernière modification. |
-
->[!NOTE]
->
->**Note de disponibilité :** `buyingGroupStage` est actuellement vide. Ne l&#39;utilisez pas pour filtrer ou regrouper des groupes d&#39;achats par étape.
 
 ## `AJOB2B-1_5_4-buying_group_member`
 
@@ -273,7 +271,7 @@ Chaque enregistrement capture un événement de parcours de compte : un compte a
 
 `eventType` fournit des informations sur ce qui s&#39;est passé. Les tableaux suivants décrivent les champs de chaque type d’activité.
 
-`lastUpdatedDate` n&#39;est actuellement pas renseigné pour ces événements. Utiliser `timestamp` pour la date d&#39;activité.
+`timestamp` est la date de l&#39;activité. `lastUpdatedDate` est la dernière mise à jour des données de l&#39;enregistrement.
 
 ### Compte ajouté à un parcours (`account.addAccountToJourney`)
 
@@ -286,7 +284,7 @@ Chaque enregistrement capture un événement de parcours de compte : un compte a
 | `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
 | `journeyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
 | `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat, lorsque l&#39;ajout de parcours est attribué au groupe d&#39;achat. |
-| `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. Actuellement vide. Utilisez l’horodatage pour la date de l’activité. |
+| `lastUpdatedDate` |  | Dernière mise à jour des données pour l’enregistrement. |
 
 ### Compte supprimé d&#39;un parcours (`account.removeAccountFromJourney`)
 
@@ -299,7 +297,7 @@ Chaque enregistrement capture un événement de parcours de compte : un compte a
 | `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
 | `journeyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
 | `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat, lorsque la suppression du parcours est attribuée au groupe d&#39;achat. |
-| `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. Actuellement vide. Utilisez l’horodatage pour la date de l’activité. |
+| `lastUpdatedDate` |  | Dernière mise à jour des données pour l’enregistrement. |
 
 ### Compte déplacé entre les étapes de parcours (`account.changeAccountJourneyNode`)
 
@@ -311,15 +309,17 @@ Chaque enregistrement capture un événement de parcours de compte : un compte a
 | `accountID` | Correspond À `AJOB2B-1_5_4-account_relational` (`_id`) | Identifiant du compte. |
 | `journeyID` | Correspond À `AJOB2B-1_5_4-account_journey` (`_id`) | Identifiant du parcours. |
 | `journeyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant du nœud du parcours. |
-| `previousJourneyNodeID` | Fait référence à `AJOB2B-1_5_4-account_journey_node` (`_id`) ; les valeurs peuvent ne pas correspondre | Identifiant de l’étape de parcours précédente. Cette valeur peut ne pas correspondre à l’enregistrement d’étape correspondant. Ne vous fiez pas uniquement à elle pour connecter les enregistrements. |
+| `previousJourneyNodeID` | Correspond À `AJOB2B-1_5_4-account_journey_node` (`_id`) | Identifiant de l’étape de parcours précédente lors du déplacement du compte entre les étapes. |
 | `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d’achat, lorsque le changement de nœud est attribué au groupe d’achat. |
-| `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. Actuellement vide. Utilisez l’horodatage pour la date de l’activité. |
+| `lastUpdatedDate` |  | Dernière mise à jour des données pour l’enregistrement. |
 
 ## `AJOB2B-1_5_4-buying_group_event`
 
-Chaque enregistrement capture une modification du statut d&#39;un groupe d&#39;achats, y compris le nouveau statut et le moment où il a été modifié. Le champ nouvelle étape n’est actuellement pas renseigné.
+Chaque enregistrement capture une modification du statut ou de l&#39;étape d&#39;un groupe d&#39;achats, y compris la nouvelle valeur et le moment où elle a été modifiée.
 
 **Format :** Format d’enregistrement associé
+
+`eventType` identifie le type de modification. Utilisez `newStatus` pour signaler les modifications de statut et `newStage` pour signaler les modifications d’étape. Les tableaux suivants décrivent les champs de chaque type de modification.
 
 ### Statut du groupe d&#39;achat modifié (`buyingGroup.changeStatus`)
 
@@ -330,12 +330,18 @@ Chaque enregistrement capture une modification du statut d&#39;un groupe d&#39;a
 | `timestamp` |  | Moment où l’activité s’est produite. |
 | `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat. |
 | `newStatus` |  | Nouvelle valeur de statut. |
-| `newStage` |  | Nouvelle étape du groupe d&#39;achat. Actuellement vide. |
 | `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. |
 
->[!NOTE]
->
->**Note de disponibilité :** utilisez `newStatus` pour signaler les changements de statut. N&#39;utilisez pas `newStage` pour signaler les modifications d&#39;étape, car il est actuellement vide.
+### Étape de groupe d&#39;achat modifiée (`buyingGroup.changeStage`)
+
+| Nom du champ | Relations | Ce que ça vous dit |
+|------------|-------------|-------------|
+| `_id` | ID d’enregistrement | Identifiant de l’activité. |
+| `eventType` |  | `buyingGroup.changeStage`. |
+| `timestamp` |  | Moment où l’activité s’est produite. |
+| `buyingGroupID` | Correspond À `AJOB2B-1_5_4-buying_group` (`_id`) | Identifiant du groupe d&#39;achat. |
+| `newStage` |  | Nom de la nouvelle étape enregistré lorsque la modification a eu lieu. |
+| `lastUpdatedDate` |  | Enregistrer l’heure de mise à jour. |
 
 ## `AJOB2B-1_5-person_event`
 
